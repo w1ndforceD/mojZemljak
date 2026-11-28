@@ -1,17 +1,26 @@
 # mojZemljak 🇷🇸
 
-Mobilna Android aplikacija za brzo skeniranje bar-kodova proizvoda radi provere **stvarnog vlasništva brenda** (domaće vs. strano vlasništvo), porekla, nutritivnog sastava (dobre i loše supstance) i predloga domaćih alternativa.
+Mobilna Android aplikacija za brzo skeniranje bar-kodova proizvoda radi provere **stvarnog vlasništva brenda** (domaće vs. strano vlasništvo), zemlje porekla, nutritivnog sastava (dobre i loše supstance) i predloga domaćih alternativa.
 
 ---
 
 ## 📱 Glavne funkcionalnosti
 
-- **Početni ekran (`MainView`)** – Pokretanje skenera, ručni unos bar-koda, uvid u procenat domaćih proizvoda u korpi i brza navigacija.
-- **Skener kamere (`ScannerView`)** – Zaseban ekran sa kamerom za trenutno očitavanje EAN-13 / EAN-8 bar-kodova i prosleđivanje koda dalje.
-- **Informacije o proizvodu (`ProductInfoView`)** – Prikaz pravog vlasnika kapitala, zemlje porekla, statusa (*Domaći* / *Strani vlasnik*) i preporuka domaćih alternativa iz iste kategorije.
-- **Detaljan sastav (`MorePInfoView`)** – Pregled dobrih i loših supstanci, aditiva i ključnih nutritivnih napomena.
-- **Lokalna istorija i omiljeni (`HistoryView`, `FavoritesView`)** – Brz offline uvid u ranije skenirane i sačuvane domaće proizvode putem `SharedPreferences`.
-- **Prijava i predlog proizvoda (`ReportView`)** – Prijava netačnih podataka ili slanje predloga za unos novog bar-koda u bazu.
+- **Početni ekran (`MainActivity`)** – Pokretanje skenera putem `ActivityResultLauncher`-a, ručni unos bar-koda, praćenje procenta domaćih proizvoda u korpi i brza donja navigacija.
+- **Skener kamere (`ScannerActivity` + `BarcodeAnalyzer`)** – Ekran sa kamerom u realnom vremenu (CameraX + Google ML Kit), okvirom za pozicioniranje bar-koda, haptičkim odzivom pri očitavanju i kontrolom blica (EAN-13 / EAN-8).
+- **Informacije o proizvodu (`ProductInfoActivity`)** – Prikaz pravog vlasnika kapitala, zemlje porekla, statusa (*Domaći* / *Strani vlasnik*) i liste domaćih alternativa iz iste kategorije.
+- **Detaljan sastav (`MorePInfoActivity`)** – Pregled dobrih i loših supstanci, aditiva i nutritivnih napomena.
+- **Lokalna istorija i omiljeni (`HistoryActivity`, `FavoritesActivity`)** – Brz offline uvid u ranije skenirane i sačuvane proizvode putem `SharedPreferences` (`LocalStorageManager`).
+- **Prijava i predlog proizvoda (`ReportActivity`)** – Prijava netačnih podataka o proizvodu ili slanje predloga za unos novog bar-koda direktno u Cloud Firestore.
+
+---
+
+## 🛠️ Tehnologije i biblioteke
+
+- **Jezik & UI:** Kotlin, XML (Material Design 3, ConstraintLayout, RecyclerView, Edge-to-Edge sistem)
+- **Kamera i skeniranje:** AndroidX CameraX (`1.4.2`), Google ML Kit Barcode Scanning (`17.3.0`), Guava (`33.3.1-android`)
+- **Backend & Baza:** Firebase Cloud Firestore
+- **Lokalno skladište:** Android `SharedPreferences` + JSON serijalizacija (`Gson`)
 
 ---
 
@@ -22,52 +31,65 @@ classDiagram
     direction TB
 
     namespace UI_Ekrani {
-        class MainView {
+        class MainActivity {
+            -ActivityResultLauncher scannerLauncher
             +openScanner()
-            +searchManualBarcode(barcode: String)
-            +updateDomesticScore()
+            +handleManualSearch()
+            +openProductInfo(barcode: String)
         }
 
-        class ScannerView {
+        class ScannerActivity {
+            +String EXTRA_BARCODE
+            -PreviewView previewView
+            -BarcodeAnalyzer barcodeAnalyzer
+            -Boolean isFlashlightOn
             +startCamera()
             +toggleFlash()
-            +onBarcodeDetected(barcode: String)
         }
 
-        class ProductInfoView {
-            +Product currentProduct
+        class BarcodeAnalyzer {
+            -BarcodeScanner scanner
+            -Boolean hasScanned
+            +analyze(imageProxy: ImageProxy)
+            +close()
+        }
+
+        class ProductInfoActivity {
+            -Product currentProduct
             +loadProduct(barcode: String)
+            +loadAlternatives(barcodes: List~String~)
             +openMoreInfo()
             +openReport()
             +toggleFavorite()
         }
 
-        class MorePInfoView {
+        class MorePInfoActivity {
             +displayGoodSubstances(list: List~String~)
             +displayBadSubstances(list: List~String~)
         }
 
-        class ReportView {
-            +submitReport(type, barcode, name, comment)
+        class ReportActivity {
+            +submitReport(type, barcode, productName, comment)
         }
 
-        class HistoryView {
+        class HistoryActivity {
             +loadHistoryList()
         }
 
-        class FavoritesView {
+        class FavoritesActivity {
             +loadFavoritesList()
         }
 
-        class HowToUseView
-        class AboutUsView
+        class HowToUseActivity
+        class AboutUsActivity
     }
 
     namespace Logika_i_Baza {
-        class FirebaseRepository {
-            +getProductByBarcode(barcode: String) Product?
-            +getAlternatives(barcodes: List~String~) List~Product~
-            +sendReport(report: Report) Boolean
+        class Database {
+            -FirebaseFirestore db
+            +getProductByBarcode(barcode: String, callback)
+            +getAlternatives(barcodes: List~String~, callback)
+            +sendReport(reportData: Map, callback)
         }
 
         class LocalStorageManager {
@@ -94,15 +116,6 @@ classDiagram
             +List~String~ alternativeBarcodes
         }
 
-        class Report {
-            +String reportId
-            +String type
-            +String barcode
-            +String suggestedName
-            +String comment
-            +Timestamp createdAt
-        }
-
         class LocalProductItem {
             +String barcode
             +String name
@@ -113,31 +126,31 @@ classDiagram
         }
     }
 
-    MainView --> ScannerView : 1. Pokreće kameru
-    ScannerView --> ProductInfoView : 2. Šalje EXTRA_BARCODE
-    MainView --> ProductInfoView : Ručni unos (EXTRA_BARCODE)
-    MainView --> HistoryView : Meni
-    MainView --> FavoritesView : Meni
-    MainView --> ReportView : Meni
-    MainView --> HowToUseView : Dugme (?)
-    MainView --> AboutUsView : Dugme (i)
+    MainActivity --> ScannerActivity : 1. Pokreće kameru (forResult)
+    ScannerActivity *-- BarcodeAnalyzer : Analizira frejmove (ML Kit)
+    ScannerActivity --> MainActivity : 2. Vraća EXTRA_BARCODE
+    MainActivity --> ProductInfoActivity : 3. Otvara detalje (EXTRA_BARCODE)
+    MainActivity --> HistoryActivity : Donja navigacija
+    MainActivity --> FavoritesActivity : Donja navigacija
+    MainActivity --> ReportActivity : Donja navigacija
+    MainActivity --> HowToUseActivity : Gornji meni
+    MainActivity --> AboutUsActivity : Gornji meni
 
-    ProductInfoView --> MorePInfoView : Dugme "Više o..." (Product)
-    ProductInfoView --> ReportView : Dugme "Nešto ne valja" (barcode)
-    HistoryView --> ProductInfoView : Klik na stavku
-    FavoritesView --> ProductInfoView : Klik na stavku
+    ProductInfoActivity --> MorePInfoActivity : Dugme "Više o sastavu"
+    ProductInfoActivity --> ReportActivity : Dugme "Prijavi grešku"
+    HistoryActivity --> ProductInfoActivity : Klik na stavku
+    FavoritesActivity --> ProductInfoActivity : Klik na stavku
 
-    MainView --> LocalStorageManager : Čita % domaćih
-    ProductInfoView --> FirebaseRepository : Čita proizvod i alternative
-    ProductInfoView --> LocalStorageManager : Upisuje History / Favorites
-    ReportView --> FirebaseRepository : Šalje prijavu
-    HistoryView --> LocalStorageManager : Čita istoriju
-    FavoritesView --> LocalStorageManager : Čita omiljene
+    MainActivity --> LocalStorageManager : Čita % domaćih
+    ProductInfoActivity --> Database : Čita proizvod i alternative
+    ProductInfoActivity --> LocalStorageManager : Upisuje History / Favorites
+    ReportActivity --> Database : Upisuje prijavu
+    HistoryActivity --> LocalStorageManager : Čita istoriju
+    FavoritesActivity --> LocalStorageManager : Čita omiljene
 
-    FirebaseRepository ..> Product : Firestore (products)
-    FirebaseRepository ..> Report : Firestore (reports)
+    Database ..> Product : Firestore (proizvod)
+    Database ..> ReportActivity : Firestore (prijave)
     LocalStorageManager ..> LocalProductItem : SharedPreferences
-```
 
 ---
 
