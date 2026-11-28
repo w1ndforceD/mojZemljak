@@ -151,16 +151,44 @@ classDiagram
     Database ..> Product : Firestore (proizvod)
     Database ..> ReportActivity : Firestore (prijave)
     LocalStorageManager ..> LocalProductItem : SharedPreferences
+```
 
 ---
 
 ## 🗄️ Struktura baze podataka (Cloud Firestore)
 
-### Kolekcija `products` (ID dokumenta = `barcode`)
+### 1. Kolekcija `proizvod` (ID dokumenta = `barcode`)
 | Polje | Tip | Opis |
 | :--- | :--- | :--- |
 | `barcode` | `String` | EAN-13 / EAN-8 bar-kod proizvoda |
 | `name` | `String` | Naziv proizvoda |
 | `brand` | `String` | Brend proizvoda |
 | `category` | `String` | Kategorija (za povezivanje domaćih alternativa) |
-| `originCountry` | `String` | Zemlja proizvodnje
+| `originCountry` | `String` | Zemlja proizvodnje / porekla |
+| `ownerCompany` | `String` | Stvarni vlasnik kapitala / matična kompanija |
+| `isDomestic` | `Boolean` | `true` ako je u domaćem vlasništvu, `false` ako je u stranom |
+| `description` | `String` | Kratak opis i napomena o vlasništvu |
+| `goodSubstances` | `Array<String>` | Lista korisnih sastojaka i nutritivnih prednosti |
+| `badSubstances` | `Array<String>` | Lista štetnih aditiva, šećera ili alergena |
+| `alternativeBarcodes` | `Array<String>` | Lista bar-kodova domaćih zamenskih proizvoda |
+
+### 2. Kolekcija `prijave` (automatski generisan ID dokumenta)
+| Polje | Tip | Opis |
+| :--- | :--- | :--- |
+| `barcode` | `String` | Bar-kod proizvoda na koji se prijava odnosi |
+| `productName` | `String` | Predloženi ili postojeći naziv proizvoda |
+| `reportType` | `String` | Tip prijave (npr. `MISSING_PRODUCT`, `WRONG_INFO`) |
+| `comment` | `String` | Dodatni opis ili napomena korisnika |
+| `timestamp` | `Number` | Vremenska oznaka slanja prijave (Unix timestamp) |
+
+---
+
+## 🚀 Pokretanje projekta lokalno
+
+1. Kloniraj repozitorijum:
+   ```bash
+   git clone [https://github.com/w1ndforceD/mojZemljak.git](https://github.com/w1ndforceD/mojZemljak.git)
+   ```
+2. Otvori projekat u **Android Studio**-u.
+3. Ubaci svoj Firebase konfiguracioni fajl `google-services.json` u folder `app/`.
+4. Klikni **Sync Project with Gradle Files** i pokreni aplikaciju na uređaju (**Run ▶**).
