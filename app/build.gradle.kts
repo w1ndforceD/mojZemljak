@@ -56,4 +56,5 @@ dependencies {
 
 // Google ML Kit Barcode Scanning
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 }
