@@ -1,20 +1,55 @@
 package com.example.mojzemljak
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
 
 class ReportActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_report)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        findViewById<MaterialButton>(R.id.btnBackFromReport).setOnClickListener {
+            finish()
+        }
+
+        val rbMissing = findViewById<RadioButton>(R.id.rbMissingProduct)
+        val rbWrongInfo = findViewById<RadioButton>(R.id.rbWrongInfo)
+        val etBarcode = findViewById<EditText>(R.id.etReportBarcode)
+        val etName = findViewById<EditText>(R.id.etReportProductName)
+        val etComment = findViewById<EditText>(R.id.etReportComment)
+        val btnSubmit = findViewById<MaterialButton>(R.id.btnSubmitReport)
+
+        val passedBarcode = intent.getStringExtra("EXTRA_BARCODE")
+        val passedName = intent.getStringExtra("EXTRA_NAME")
+        val isWrongInfo = intent.getBooleanExtra("EXTRA_IS_WRONG_INFO", false)
+
+        if (!passedBarcode.isNullOrEmpty()) etBarcode.setText(passedBarcode)
+        if (!passedName.isNullOrEmpty()) etName.setText(passedName)
+        if (isWrongInfo) {
+            rbWrongInfo.isChecked = true
+        } else {
+            rbMissing.isChecked = true
+        }
+
+        btnSubmit.setOnClickListener {
+            val barcode = etBarcode.text.toString().trim()
+            val name = etName.text.toString().trim()
+            val comment = etComment.text.toString().trim()
+            val reportType = if (rbWrongInfo.isChecked) "WRONG_INFO" else "MISSING_PRODUCT"
+
+            if (name.isEmpty() || comment.isEmpty()) {
+                Toast.makeText(this, "Popuni naziv proizvoda i komentar", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // TODO: Ovde pozovi kolegin FirebaseRepository.sendReport(barcode, name, reportType, comment)
+            Toast.makeText(this, "Hvala! Prijava je uspešno zabeležena.", Toast.LENGTH_LONG).show()
+            finish()
         }
     }
 }

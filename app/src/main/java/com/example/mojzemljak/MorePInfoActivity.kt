@@ -1,20 +1,60 @@
 package com.example.mojzemljak
 
+import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
 
 class MorePInfoActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_more_pinfo)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        setContentView(R.layout.activity_more_p_info)
+
+        findViewById<MaterialButton>(R.id.btnBackFromMoreInfo).setOnClickListener {
+            finish()
+        }
+
+        val name = intent.getStringExtra("EXTRA_NAME") ?: "Proizvod"
+        val goodList = intent.getStringArrayListExtra("EXTRA_GOOD") ?: arrayListOf()
+        val badList = intent.getStringArrayListExtra("EXTRA_BAD") ?: arrayListOf()
+
+        findViewById<TextView>(R.id.tvMoreInfoProductName).text = name
+
+        populateList(
+            container = findViewById(R.id.llGoodSubstancesList),
+            items = goodList,
+            emptyText = "• Nema unetih podataka o dobrim supstancama.",
+            textColorHex = "#ECFDF5"
+        )
+
+        populateList(
+            container = findViewById(R.id.llBadSubstancesList),
+            items = badList,
+            emptyText = "• Nema prijavljenih štetnih supstanci ili aditiva.",
+            textColorHex = "#FEF2F2"
+        )
+    }
+
+    private fun populateList(
+        container: LinearLayout,
+        items: List<String>,
+        emptyText: String,
+        textColorHex: String
+    ) {
+        container.removeAllViews()
+        val listToShow = if (items.isEmpty()) listOf(emptyText) else items.map { "• $it" }
+
+        for (line in listToShow) {
+            val tv = TextView(this).apply {
+                text = line
+                setTextColor(Color.parseColor(textColorHex))
+                textSize = 14f
+                setPadding(0, 6, 0, 6)
+            }
+            container.addView(tv)
         }
     }
 }
