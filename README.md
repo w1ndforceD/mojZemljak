@@ -6,121 +6,148 @@ Mobilna Android aplikacija za brzo skeniranje bar-kodova proizvoda radi provere 
 
 ## 📱 Glavne funkcionalnosti
 
-* **Skeniranje bar-koda (`MainView`)** – Trenutno očitavanje EAN-13 / EAN-8 bar-koda kamerom i prepoznavanje GS1 prefiksa zemlje.
-* **Informacije o proizvodu (`ProductInfoView`)** – Prikaz pravog vlasnika kapitala, zemlje porekla, statusa (*Domaći* / *Strani vlasnik*) i preporuka domaćih alternativa iz iste kategorije.
-* **Detaljan sastav (`MorePInfoView`)** – Pregled dobrih i loših supstanci, aditiva i ključnih nutritivnih napomena.
-* **Lokalna istorija i omiljeni (`HistoryView`, `FavoritesView`)** – Brz offline uvid u ranije skenirane i sačuvane domaće proizvode putem `SharedPreferences`.
-* **Prijava i predlog proizvoda (`ReportView`)** – Prijava netačnih podataka ili slanje predloga za unos novog bar-koda u bazu.
+- **Početni ekran (`MainView`)** – Pokretanje skenera, ručni unos bar-koda, uvid u procenat domaćih proizvoda u korpi i brza navigacija.
+- **Skener kamere (`ScannerView`)** – Zaseban ekran sa kamerom za trenutno očitavanje EAN-13 / EAN-8 bar-kodova i prosleđivanje koda dalje.
+- **Informacije o proizvodu (`ProductInfoView`)** – Prikaz pravog vlasnika kapitala, zemlje porekla, statusa (*Domaći* / *Strani vlasnik*) i preporuka domaćih alternativa iz iste kategorije.
+- **Detaljan sastav (`MorePInfoView`)** – Pregled dobrih i loših supstanci, aditiva i ključnih nutritivnih napomena.
+- **Lokalna istorija i omiljeni (`HistoryView`, `FavoritesView`)** – Brz offline uvid u ranije skenirane i sačuvane domaće proizvode putem `SharedPreferences`.
+- **Prijava i predlog proizvoda (`ReportView`)** – Prijava netačnih podataka ili slanje predloga za unos novog bar-koda u bazu.
 
 ---
 
-## 🧭 Tok navigacije (Activity Flow)
+## 🏗️ Arhitektura i UML dijagram (Navigacija + Klase)
 
 ```mermaid
-flowchart TD
-    Main["MainView<br/>(Početni ekran & Skener bar-koda)"]
-    
-    Main -->|Skeniran bar-kod| PInfo["ProductInfoView<br/>(Poreklo, pravi vlasnik, domaća alternativa)"]
-    Main -->|Meni / Dugme| How["HowToUseView<br/>(Kratko uputstvo)"]
-    Main -->|Meni / Dugme| About["AboutUsView<br/>(O aplikaciji i timu)"]
-    Main -->|Meni / Dugme| Hist["HistoryView<br/>(Istorija skeniranja - lokalno)"]
-    Main -->|Meni / Dugme| Fav["FavoritesView<br/>(Omiljeni proizvodi - lokalno)"]
-    
-    PInfo -->|"Dugme: Više o..."| MoreP["MorePInfoView<br/>(Sastav: dobre i loše supstance, aditivi)"]
-    PInfo -->|"Dugme: Nešto ne valja / Predloži"| Rep["ReportView<br/>(Prijava greške ili predlog po ID/imenu)"]
-    PInfo -->|"Dodaj u omiljene"| Fav
-    
-    Hist -->|Klik na stavku| PInfo
-    Fav -->|Klik na stavku| PInfo
-```
----
-## 🏗️ Arhitektura i UML dijagram klasa
-
 classDiagram
-    class Product {
-        +String barcode
-        +String name
-        +String brand
-        +String category
-        +String originCountry
-        +String ownerCompany
-        +Boolean isDomestic
-        +String description
-        +List~String~ goodSubstances
-        +List~String~ badSubstances
-        +List~String~ alternativeBarcodes
+    direction TB
+
+    namespace UI_Ekrani {
+        class MainView {
+            +openScanner()
+            +searchManualBarcode(barcode: String)
+            +updateDomesticScore()
+        }
+
+        class ScannerView {
+            +startCamera()
+            +toggleFlash()
+            +onBarcodeDetected(barcode: String)
+        }
+
+        class ProductInfoView {
+            +Product currentProduct
+            +loadProduct(barcode: String)
+            +openMoreInfo()
+            +openReport()
+            +toggleFavorite()
+        }
+
+        class MorePInfoView {
+            +displayGoodSubstances(list: List~String~)
+            +displayBadSubstances(list: List~String~)
+        }
+
+        class ReportView {
+            +submitReport(type, barcode, name, comment)
+        }
+
+        class HistoryView {
+            +loadHistoryList()
+        }
+
+        class FavoritesView {
+            +loadFavoritesList()
+        }
+
+        class HowToUseView
+        class AboutUsView
     }
 
-    class Report {
-        +String reportId
-        +String type
-        +String barcode
-        +String suggestedName
-        +String comment
-        +Timestamp createdAt
+    namespace Logika_i_Baza {
+        class FirebaseRepository {
+            +getProductByBarcode(barcode: String) Product?
+            +getAlternatives(barcodes: List~String~) List~Product~
+            +sendReport(report: Report) Boolean
+        }
+
+        class LocalStorageManager {
+            +saveToHistory(item: LocalProductItem)
+            +getHistory() List~LocalProductItem~
+            +toggleFavorite(item: LocalProductItem)
+            +getFavorites() List~LocalProductItem~
+            +getDomesticPercentage() Int
+        }
     }
 
-    class LocalProductItem {
-        +String barcode
-        +String name
-        +String brand
-        +String category
-        +Boolean isDomestic
-        +Long scannedAt
+    namespace Modeli_Podataka {
+        class Product {
+            +String barcode
+            +String name
+            +String brand
+            +String category
+            +String originCountry
+            +String ownerCompany
+            +Boolean isDomestic
+            +String description
+            +List~String~ goodSubstances
+            +List~String~ badSubstances
+            +List~String~ alternativeBarcodes
+        }
+
+        class Report {
+            +String reportId
+            +String type
+            +String barcode
+            +String suggestedName
+            +String comment
+            +Timestamp createdAt
+        }
+
+        class LocalProductItem {
+            +String barcode
+            +String name
+            +String brand
+            +String category
+            +Boolean isDomestic
+            +Long scannedAt
+        }
     }
 
-    class FirebaseRepository {
-        +getProductByBarcode(barcode: String) Product?
-        +getAlternatives(barcodes: List~String~) List~Product~
-        +sendReport(report: Report) Boolean
-    }
+    MainView --> ScannerView : 1. Pokreće kameru
+    ScannerView --> ProductInfoView : 2. Šalje EXTRA_BARCODE
+    MainView --> ProductInfoView : Ručni unos (EXTRA_BARCODE)
+    MainView --> HistoryView : Meni
+    MainView --> FavoritesView : Meni
+    MainView --> ReportView : Meni
+    MainView --> HowToUseView : Dugme (?)
+    MainView --> AboutUsView : Dugme (i)
 
-    class LocalStorageManager {
-        +saveToHistory(item: LocalProductItem)
-        +getHistory() List~LocalProductItem~
-        +toggleFavorite(item: LocalProductItem)
-        +getFavorites() List~LocalProductItem~
-    }
+    ProductInfoView --> MorePInfoView : Dugme "Više o..." (Product)
+    ProductInfoView --> ReportView : Dugme "Nešto ne valja" (barcode)
+    HistoryView --> ProductInfoView : Klik na stavku
+    FavoritesView --> ProductInfoView : Klik na stavku
 
-    class MainView {
-        +startScanner()
-        +onBarcodeDetected(barcode: String)
-    }
+    MainView --> LocalStorageManager : Čita % domaćih
+    ProductInfoView --> FirebaseRepository : Čita proizvod i alternative
+    ProductInfoView --> LocalStorageManager : Upisuje History / Favorites
+    ReportView --> FirebaseRepository : Šalje prijavu
+    HistoryView --> LocalStorageManager : Čita istoriju
+    FavoritesView --> LocalStorageManager : Čita omiljene
 
-    class ProductInfoView {
-        +Product currentProduct
-        +loadProduct(barcode: String)
-        +openMoreInfo()
-        +openReport()
-        +toggleFavorite()
-    }
+    FirebaseRepository ..> Product : Firestore (products)
+    FirebaseRepository ..> Report : Firestore (reports)
+    LocalStorageManager ..> LocalProductItem : SharedPreferences
+```
 
-    class MorePInfoView {
-        +displayGoodSubstances(list: List~String~)
-        +displayBadSubstances(list: List~String~)
-    }
+---
 
-    class ReportView {
-        +submitReport(type, barcode, name, comment)
-    }
+## 🗄️ Struktura baze podataka (Cloud Firestore)
 
-    class HistoryView {
-        +loadHistoryList()
-    }
-
-    class FavoritesView {
-        +loadFavoritesList()
-    }
-
-    MainView --> ProductInfoView : šalje EXTRA_BARCODE
-    ProductInfoView --> MorePInfoView : prosleđuje Product
-    ProductInfoView --> ReportView : prosleđuje barcode
-    ProductInfoView --> FirebaseRepository : čita iz Firestore
-    ProductInfoView --> LocalStorageManager : čuva u History / Favorites
-    ReportView --> FirebaseRepository : upisuje u Firestore
-    HistoryView --> LocalStorageManager : čita SharedPreferences
-    FavoritesView --> LocalStorageManager : čita SharedPreferences
-    FirebaseRepository ..> Product : vraća
-    FirebaseRepository ..> Report : šalje
-    LocalStorageManager ..> LocalProductItem : kešira
-    ```
+### Kolekcija `products` (ID dokumenta = `barcode`)
+| Polje | Tip | Opis |
+| :--- | :--- | :--- |
+| `barcode` | `String` | EAN-13 / EAN-8 bar-kod proizvoda |
+| `name` | `String` | Naziv proizvoda |
+| `brand` | `String` | Brend proizvoda |
+| `category` | `String` | Kategorija (za povezivanje domaćih alternativa) |
+| `originCountry` | `String` | Zemlja proizvodnje
