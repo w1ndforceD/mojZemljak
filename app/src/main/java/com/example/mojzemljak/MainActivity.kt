@@ -1,18 +1,32 @@
 package com.example.mojzemljak
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mojzemljak.scanner.ScannerActivity
 import com.google.android.material.button.MaterialButton
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var tvDomesticScore: TextView
     private lateinit var etBarcodeInput: EditText
+
+    // Prima skenirani bar-kod nazad iz koleginog ScannerActivity-ja
+    private val scannerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val scannedBarcode = result.data?.getStringExtra(ScannerActivity.EXTRA_BARCODE)
+                if (!scannedBarcode.isNullOrBlank()) {
+                    openProductInfo(scannedBarcode)
+                }
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,9 +53,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, AboutUsActivity::class.java))
         }
 
-        // Glavno dugme za skener (privremeno šalje test bar-kod dok kolega ne spoji ScannerActivity)
+        // Glavno dugme za skener — pokreće kameru i čeka rezultat
         btnOpenScanner.setOnClickListener {
-            openProductInfo("8600101234567")
+            val intent = Intent(this, ScannerActivity::class.java)
+            scannerLauncher.launch(intent)
         }
 
         // Ručni unos bar-koda
@@ -76,7 +91,6 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         val percentage = LocalStorageManager(this).getDomesticPercentage()
         tvDomesticScore.text = "$percentage%"
-        // Ovde ćemo u sledećem koraku osvežiti tvDomesticScore iz LocalStorageManager-a
     }
 
     private fun handleManualSearch() {
