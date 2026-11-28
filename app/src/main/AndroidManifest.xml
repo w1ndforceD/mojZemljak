@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MojZemljak">
         <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ReportActivity"
+            android:exported="false" />
+        <activity
             android:name=".MorePInfoActivity"
             android:exported="false" />
         <activity
