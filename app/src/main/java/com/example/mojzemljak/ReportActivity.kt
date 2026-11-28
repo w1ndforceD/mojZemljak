@@ -5,6 +5,7 @@ import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mojzemljak.database.FirebaseDatabaseHelper
 import com.google.android.material.button.MaterialButton
 
 class ReportActivity : AppCompatActivity() {
@@ -48,9 +49,21 @@ class ReportActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // TODO: Ovde pozovi kolegin FirebaseRepository.sendReport(barcode, name, reportType, comment)
-            Toast.makeText(this, "Hvala! Prijava je uspešno zabeležena.", Toast.LENGTH_LONG).show()
-            finish()
+            btnSubmit.isEnabled = false
+            FirebaseDatabaseHelper.sendReport(
+                barcode = barcode,
+                productName = name,
+                reportType = reportType,
+                comment = comment,
+                onSuccess = {
+                    Toast.makeText(this, "Hvala! Prijava je uspešno poslata u bazu.", Toast.LENGTH_LONG).show()
+                    finish()
+                },
+                onError = { e ->
+                    btnSubmit.isEnabled = true
+                    Toast.makeText(this, "Greška pri slanju: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                }
+            )
         }
     }
 }

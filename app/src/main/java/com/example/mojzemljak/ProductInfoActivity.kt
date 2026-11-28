@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mojzemljak.database.FirebaseDatabaseHelper
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 
@@ -16,7 +17,6 @@ class ProductInfoActivity : AppCompatActivity() {
 
     private lateinit var storageManager: LocalStorageManager
 
-    // Čuvamo trenutne podatke proizvoda da bismo ih prosledili u MorePInfoActivity i ReportActivity
     private var currentBarcode: String = ""
     private var currentName: String = "Učitavanje..."
     private var currentGoodSubstances: ArrayList<String> = arrayListOf()
@@ -32,32 +32,54 @@ class ProductInfoActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvBarcodeValue).text = "Bar-kod: $currentBarcode"
 
-        // TODO: Ovde pozovi kolegin FirebaseRepository.getProductByBarcode(currentBarcode)
-        // i u callback-u samo pozovi displayProduct(...) i displayAlternatives(...)
-        showWaitingForDatabaseState(currentBarcode)
+        FirebaseDatabaseHelper.getProductByBarcode(
+            barcode = currentBarcode,
+            onFound = { product, alternatives ->
+                displayProduct(
+                    barcode = product.barcode,
+                    name = product.name,
+                    brand = product.brand,
+                    category = product.category,
+                    isDomestic = product.isDomestic,
+                    ownerCompany = product.ownerCompany,
+                    ownerCountry = product.ownerCountry,
+                    originCountry = product.originCountry,
+                    description = product.description,
+                    goodSubstances = product.goodSubstances,
+                    badSubstances = product.badSubstances
+                )
+                displayAlternatives(alternatives)
+            },
+            onNotFound = {
+                showNotFoundState(currentBarcode)
+            },
+            onError = { e ->
+                Toast.makeText(this, "Greška pri učitavanju iz baze: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                showNotFoundState(currentBarcode)
+            }
+        )
 
         setupButtons()
     }
 
-    private fun showWaitingForDatabaseState(barcode: String) {
+    private fun showNotFoundState(barcode: String) {
         val isSerbianPrefix = barcode.startsWith("860")
         displayProduct(
             barcode = barcode,
             name = "Proizvod ($barcode)",
-            brand = "Čeka se baza",
-            category = "Skenirano",
+            brand = "Nije u bazi",
+            category = "Nepoznato",
             isDomestic = isSerbianPrefix,
-            ownerCompany = "Biće učitano iz Firebase-a",
+            ownerCompany = "Nema podataka u bazi",
             ownerCountry = if (isSerbianPrefix) "Srbija (prefiks 860)" else "Inostranstvo",
             originCountry = if (isSerbianPrefix) "Srbija" else "Uvoz",
-            description = "Povezivanje sa Firebase bazom je u toku. Kada kolega spoji bazu, ovde će se automatski prikazati podaci.",
+            description = "Proizvod još uvek nije u bazi. Klikni na 'Prijavi grešku' ispod da ga predložiš!",
             goodSubstances = emptyList(),
             badSubstances = emptyList()
         )
         displayAlternatives(emptyList())
     }
 
-    // Ovu metodu pozivaš čim stigne odgovor iz koleginog FirebaseRepository-ja
     fun displayProduct(
         barcode: String,
         name: String,
@@ -103,13 +125,11 @@ class ProductInfoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvGoodCountBadge).text = "✓ Dobre supstance: ${goodSubstances.size}"
         findViewById<TextView>(R.id.tvBadCountBadge).text = "⚠ Loše supstance: ${badSubstances.size}"
 
-        // Sačuvaj u lokalnu istoriju i osveži dugme za omiljene
         val localItem = LocalProductItem(barcode, name, brand, category, isDomestic)
         storageManager.addToHistory(localItem)
         bindFavoriteButton(localItem)
     }
 
-    // Ovu metodu pozivaš kada kolega učita listu domaćih alternativa iz baze
     fun displayAlternatives(alternatives: List<LocalProductItem>) {
         val tvAlternativesHeader = findViewById<TextView>(R.id.tvAlternativesHeader)
         val llAlternatives = findViewById<LinearLayout>(R.id.llAlternativesContainer)
