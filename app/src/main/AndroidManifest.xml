@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MojZemljak">
         <activity
+            android:name=".MorePInfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProductInfoActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
