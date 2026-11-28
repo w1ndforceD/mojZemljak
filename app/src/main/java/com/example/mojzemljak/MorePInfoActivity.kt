@@ -11,7 +11,7 @@ class MorePInfoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_more_p_info)
+        setContentView(R.layout.activity_more_pinfo)
 
         findViewById<MaterialButton>(R.id.btnBackFromMoreInfo).setOnClickListener {
             finish()
