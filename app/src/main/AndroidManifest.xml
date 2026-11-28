@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MojZemljak">
         <activity
+            android:name=".FavoritesActivity"
+            android:exported="false" />
+        <activity
             android:name=".HistoryActivity"
             android:exported="false" />
         <activity
