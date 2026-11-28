@@ -20,6 +20,7 @@ class HistoryActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
+        applySystemBarInsets(R.id.mainHistory)
 
         storageManager = LocalStorageManager(this)
         rvHistory = findViewById(R.id.rvHistory)

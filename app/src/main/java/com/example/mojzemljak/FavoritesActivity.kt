@@ -19,6 +19,7 @@ class FavoritesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_favorites)
+        applySystemBarInsets(R.id.mainFavorites)
 
         storageManager = LocalStorageManager(this)
         rvFavorites = findViewById(R.id.rvFavorites)

@@ -12,6 +12,7 @@ class ReportActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_report)
+        applySystemBarInsets(R.id.mainReport)
 
         findViewById<MaterialButton>(R.id.btnBackFromReport).setOnClickListener {
             finish()

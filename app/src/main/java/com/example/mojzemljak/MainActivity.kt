@@ -17,6 +17,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        applySystemBarInsets(R.id.main)
 
         tvDomesticScore = findViewById(R.id.tvDomesticScore)
         etBarcodeInput = findViewById(R.id.etBarcodeInput)

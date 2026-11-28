@@ -25,6 +25,7 @@ class ProductInfoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_product_info)
+        applySystemBarInsets(R.id.mainProductInfo)
 
         storageManager = LocalStorageManager(this)
         currentBarcode = intent.getStringExtra("EXTRA_BARCODE") ?: ""
