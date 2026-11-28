@@ -73,6 +73,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val percentage = LocalStorageManager(this).getDomesticPercentage()
+        tvDomesticScore.text = "$percentage%"
         // Ovde ćemo u sledećem koraku osvežiti tvDomesticScore iz LocalStorageManager-a
     }
 
