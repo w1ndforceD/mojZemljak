@@ -81,6 +81,29 @@ object FirebaseDatabaseHelper {
             .addOnFailureListener { onError(it) }
     }
 
+    // Učitava sve proizvode iz kolekcije "proizvod" (za pretragu na SearchActivity)
+    fun getAllProducts(
+        onResult: (List<LocalProductItem>) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        db.collection("proizvod")
+            .get()
+            .addOnSuccessListener { result ->
+                val list = result.documents.mapNotNull { doc ->
+                    val p = doc.toObject(FirestoreProduct::class.java) ?: return@mapNotNull null
+                    LocalProductItem(
+                        barcode = p.barcode.ifBlank { doc.id },
+                        name = p.name,
+                        brand = p.brand,
+                        category = p.category,
+                        isDomestic = doc.getBoolean("isDomestic") ?: p.isDomestic
+                    )
+                }
+                onResult(list)
+            }
+            .addOnFailureListener { onError(it) }
+    }
+
     // Učitava domaće alternative iz iste kategorije
     private fun loadDomesticAlternatives(
         category: String,
