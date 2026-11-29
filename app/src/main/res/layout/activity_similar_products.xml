@@ -6,7 +6,7 @@
     android:id="@+id/mainSimilarProducts"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".SimilarProductsActivity">
 
     <!-- GORNJA TRAKA (Nazad + Naslov + Kategorija) -->
@@ -25,20 +25,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromSimilar"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -48,21 +37,19 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/MZ.Text.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Domaće alternative"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:text="Domaće alternative" />
 
             <TextView
                 android:id="@+id/tvSimilarCategory"
+                style="@style/MZ.Text.Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Kategorija: —"
-                android:textColor="#94A3B8"
-                android:textSize="13sp" />
+                android:textColor="@color/mz_green_light" />
         </LinearLayout>
     </LinearLayout>
 
@@ -75,6 +62,7 @@
         android:paddingHorizontal="20dp"
         android:paddingTop="8dp"
         android:paddingBottom="24dp"
+        android:scrollbars="none"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -86,9 +74,9 @@
     <!-- UČITAVANJE -->
     <ProgressBar
         android:id="@+id/pbSimilarLoading"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:indeterminateTint="#10B981"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:indeterminateTint="@color/mz_green"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -97,13 +85,12 @@
     <!-- PRAZNO STANJE / GREŠKA -->
     <TextView
         android:id="@+id/tvEmptySimilar"
+        style="@style/MZ.Text.EmptyState"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
-        android:gravity="center"
+        android:drawableTop="@drawable/ic_empty_bag"
         android:text="Trenutno nema unetih domaćih proizvoda\nza ovu kategoriju."
-        android:textColor="#94A3B8"
-        android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

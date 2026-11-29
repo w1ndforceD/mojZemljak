@@ -4,9 +4,246 @@
          Razmak za status/navigacionu traku postavlja applySystemBarInsets()
          (EdgeToEdgeHelper.kt), zato ovde NEMA android:fitsSystemWindows. -->
     <style name="Base.Theme.MojZemljak" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:statusBarColor">#0F172A</item>
-        <item name="android:navigationBarColor">#0F172A</item>
+        <item name="android:statusBarColor">@color/mz_bg</item>
+        <item name="android:navigationBarColor">@color/mz_bg</item>
+        <item name="android:windowBackground">@color/mz_bg</item>
+        <item name="android:colorBackground">@color/mz_bg</item>
+
+        <!-- Material 3 uloge boja, mapirane na postojeću paletu -->
+        <item name="colorPrimary">@color/mz_green</item>
+        <item name="colorOnPrimary">@color/mz_bg</item>
+        <item name="colorPrimaryContainer">@color/mz_green_dark</item>
+        <item name="colorOnPrimaryContainer">@color/mz_green_text</item>
+        <item name="colorSecondary">@color/mz_green_light</item>
+        <item name="colorOnSecondary">@color/mz_bg</item>
+        <item name="colorSecondaryContainer">@color/mz_surface</item>
+        <item name="colorOnSecondaryContainer">@color/mz_text_primary</item>
+        <item name="colorSurface">@color/mz_surface</item>
+        <item name="colorOnSurface">@color/mz_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/mz_text_muted</item>
+        <item name="colorOutline">@color/mz_stroke</item>
+        <item name="colorError">@color/mz_red</item>
+
+        <!-- Kursor, selekcija teksta, radio dugmad -->
+        <item name="colorControlActivated">@color/mz_green</item>
+        <item name="colorControlNormal">@color/mz_text_hint</item>
+        <item name="colorControlHighlight">@color/mz_white_a12</item>
+        <item name="android:textColorHighlight">@color/mz_green_a40</item>
+        <item name="android:textColorHint">@color/mz_text_hint</item>
     </style>
 
     <style name="Theme.MojZemljak" parent="Base.Theme.MojZemljak" />
+
+    <!-- ============ TEKST ============ -->
+
+    <style name="MZ.Text" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:includeFontPadding">true</item>
+    </style>
+
+    <!-- Veliki naslov aplikacije -->
+    <style name="MZ.Text.Display">
+        <item name="android:textColor">@color/mz_text_primary</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- Naslov ekrana u gornjoj traci -->
+    <style name="MZ.Text.ScreenTitle">
+        <item name="android:textColor">@color/mz_text_primary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Naslov unutar kartice -->
+    <style name="MZ.Text.CardTitle">
+        <item name="android:textColor">@color/mz_text_primary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Mala natpisna oznaka velikim slovima -->
+    <style name="MZ.Text.Overline">
+        <item name="android:textColor">@color/mz_text_muted</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawableTint">@color/mz_text_muted</item>
+    </style>
+
+    <style name="MZ.Text.Body">
+        <item name="android:textColor">@color/mz_text_body</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="MZ.Text.Subtitle">
+        <item name="android:textColor">@color/mz_text_muted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Pill bedž (pozadina se zadaje posebno: bg_pill_green / bg_pill_red) -->
+    <style name="MZ.Text.Pill">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Prazno stanje liste -->
+    <style name="MZ.Text.EmptyState">
+        <item name="android:textColor">@color/mz_text_muted</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawableTop">@drawable/ic_empty_search</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:drawableTint">@color/mz_stroke</item>
+    </style>
+
+    <!-- ============ KARTICE ============ -->
+
+    <style name="Widget.MZ.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/mz_surface</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/mz_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- ============ DUGMAD ============ -->
+
+    <!-- Kvadratno dugme sa ikonicom (gornja traka) -->
+    <style name="Widget.MZ.IconButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:text">@null</item>
+        <item name="backgroundTint">@color/mz_surface</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeColor">@color/mz_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconTint">@color/mz_text_primary</item>
+        <item name="rippleColor">@color/mz_white_a20</item>
+    </style>
+
+    <!-- Glavna zelena akcija -->
+    <style name="Widget.MZ.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/mz_primary_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="backgroundTint">@color/mz_primary_bg</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/mz_primary_text</item>
+        <item name="rippleColor">@color/mz_white_a20</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Zeleno "tonal" dugme (sekundarna akcija) -->
+    <style name="Widget.MZ.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/mz_green_light</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/mz_green_a12</item>
+        <item name="strokeColor">@color/mz_green_a40</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/mz_green_light</item>
+        <item name="rippleColor">@color/mz_green_a20</item>
+    </style>
+
+    <!-- Neutralno dugme sa okvirom -->
+    <style name="Widget.MZ.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/mz_text_muted</item>
+        <item name="android:textSize">14sp</item>
+        <item name="strokeColor">@color/mz_stroke</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconSize">18dp</item>
+        <item name="iconTint">@color/mz_text_muted</item>
+        <item name="rippleColor">@color/mz_white_a12</item>
+    </style>
+
+    <!-- Stavka donje navigacije: ikonica iznad teksta -->
+    <style name="Widget.MZ.Button.Nav" parent="Widget.Material3.Button.TextButton">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/mz_text_high</item>
+        <item name="android:textSize">12sp</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">4dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconTint">@color/mz_green_light</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="rippleColor">@color/mz_green_a20</item>
+    </style>
+
+    <!-- ============ UNOS ============ -->
+
+    <style name="Widget.MZ.Input" parent="">
+        <item name="android:background">@drawable/bg_input_field</item>
+        <item name="android:textColor">@color/mz_text_primary</item>
+        <item name="android:textColorHint">@color/mz_text_hint</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawableTint">@color/mz_text_muted</item>
+    </style>
+
+    <!-- Radio opcija izgleda kao kartica koja se zazeleni kad je izabrana -->
+    <style name="Widget.MZ.RadioOption" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:background">@drawable/bg_radio_option</item>
+        <item name="android:buttonTint">@color/mz_green</item>
+        <item name="android:textColor">@color/mz_text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
 </resources>

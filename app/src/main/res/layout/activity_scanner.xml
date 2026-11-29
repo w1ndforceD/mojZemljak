@@ -5,7 +5,7 @@
     android:id="@+id/mainScanner"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="@color/mz_black">
 
     <!-- Kamera preko celog ekrana -->
     <androidx.camera.view.PreviewView
@@ -17,45 +17,38 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Gornja traka sa dugmetom Nazad i naslovom -->
+    <!-- Gornja traka sa dugmetom Nazad i naslovom (prelaz u providno preko kamere) -->
     <LinearLayout
         android:id="@+id/topBarScanner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#80000000"
+        android:background="@drawable/bg_scrim_top"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="14dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="36dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCloseScanner"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="✕"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            app:backgroundTint="#33FFFFFF"
-            app:cornerRadius="22dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Zatvori skener"
+            app:backgroundTint="@color/mz_white_a20"
+            app:cornerRadius="22dp"
+            app:icon="@drawable/ic_close"
+            app:strokeColor="@color/mz_white_a12" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="Skeniranje bar-koda"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
     </LinearLayout>
 
     <!-- Centralni okvir (nišan) za bar-kod -->
@@ -73,15 +66,19 @@
     <!-- Uputstvo ispod okvira -->
     <TextView
         android:id="@+id/tvScanHint"
+        style="@style/MZ.Text.Pill"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:background="#99000000"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_pill_glass"
+        android:drawableStart="@drawable/ic_barcode_sm"
+        android:drawableTint="@color/mz_green_light"
         android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
+        android:paddingVertical="10dp"
         android:text="Uperi kameru u bar-kod proizvoda"
-        android:textColor="#E5E7EB"
+        android:textColor="@color/mz_text_high"
         android:textSize="14sp"
+        android:textStyle="normal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/viewScanFrame" />
@@ -90,27 +87,28 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#80000000"
+        android:background="@drawable/bg_scrim_bottom"
         android:gravity="center"
         android:paddingHorizontal="24dp"
-        android:paddingVertical="22dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="28dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonFlash"
+            style="@style/Widget.MZ.Button.Tonal"
             android:layout_width="wrap_content"
-            android:layout_height="52dp"
+            android:layout_height="56dp"
             android:paddingHorizontal="28dp"
             android:text="Upali blic"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="#065F46"
-            app:cornerRadius="26dp"
-            app:strokeColor="#10B981"
+            android:textColor="@color/mz_text_primary"
+            app:backgroundTint="@color/mz_green_dark"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_flash"
+            app:iconTint="@color/mz_green_light"
+            app:strokeColor="@color/mz_green"
             app:strokeWidth="1.5dp" />
     </LinearLayout>
 

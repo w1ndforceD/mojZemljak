@@ -1,10 +1,10 @@
 package com.example.mojzemljak
 
-import android.graphics.Color
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 
 class MorePInfoActivity : AppCompatActivity() {
@@ -28,14 +28,14 @@ class MorePInfoActivity : AppCompatActivity() {
             container = findViewById(R.id.llGoodSubstancesList),
             items = goodList,
             emptyText = "• Nema unetih podataka o dobrim supstancama.",
-            textColorHex = "#ECFDF5"
+            textColorRes = R.color.mz_green_text
         )
 
         populateList(
             container = findViewById(R.id.llBadSubstancesList),
             items = badList,
             emptyText = "• Nema prijavljenih štetnih supstanci ili aditiva.",
-            textColorHex = "#FEF2F2"
+            textColorRes = R.color.mz_red_text
         )
     }
 
@@ -43,17 +43,19 @@ class MorePInfoActivity : AppCompatActivity() {
         container: LinearLayout,
         items: List<String>,
         emptyText: String,
-        textColorHex: String
+        textColorRes: Int
     ) {
         container.removeAllViews()
-        val listToShow = if (items.isEmpty()) listOf(emptyText) else items.map { "• $it" }
+        val listToShow = if (items.isEmpty()) listOf(emptyText) else items.map { "•  $it" }
+        val verticalPadding = (6 * resources.displayMetrics.density).toInt()
 
         for (line in listToShow) {
             val tv = TextView(this).apply {
                 text = line
-                setTextColor(Color.parseColor(textColorHex))
-                textSize = 14f
-                setPadding(0, 6, 0, 6)
+                setTextColor(ContextCompat.getColor(this@MorePInfoActivity, textColorRes))
+                textSize = 15f
+                setLineSpacing(4 * resources.displayMetrics.density, 1f)
+                setPadding(0, verticalPadding, 0, verticalPadding)
             }
             container.addView(tv)
         }

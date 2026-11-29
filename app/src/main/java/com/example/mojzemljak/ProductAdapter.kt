@@ -1,6 +1,6 @@
 package com.example.mojzemljak
 
-import android.graphics.Color
+import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,16 +30,21 @@ class ProductAdapter(
         holder.tvName.text = item.name
         holder.tvBrandCategory.text = "${item.brand} • ${item.category}"
 
+        val context = holder.itemView.context
         if (item.isDomestic) {
             holder.tvStatusDot.text = "✓"
-            holder.tvStatusDot.setTextColor(Color.parseColor("#10B981"))
+            holder.tvStatusDot.setTextColor(ContextCompat.getColor(context, R.color.mz_green))
+            holder.tvStatusDot.setBackgroundResource(R.drawable.bg_icon_badge)
             holder.tvOwnershipLabel.text = "Domaće vlasništvo"
-            holder.tvOwnershipLabel.setTextColor(Color.parseColor("#34D399"))
+            holder.tvOwnershipLabel.setTextColor(ContextCompat.getColor(context, R.color.mz_green_light))
+            holder.tvOwnershipLabel.setBackgroundResource(R.drawable.bg_pill_green)
         } else {
             holder.tvStatusDot.text = "✕"
-            holder.tvStatusDot.setTextColor(Color.parseColor("#EF4444"))
+            holder.tvStatusDot.setTextColor(ContextCompat.getColor(context, R.color.mz_red))
+            holder.tvStatusDot.setBackgroundResource(R.drawable.bg_icon_badge_red)
             holder.tvOwnershipLabel.text = "Strani vlasnik"
-            holder.tvOwnershipLabel.setTextColor(Color.parseColor("#F87171"))
+            holder.tvOwnershipLabel.setTextColor(ContextCompat.getColor(context, R.color.mz_red_light))
+            holder.tvOwnershipLabel.setBackgroundResource(R.drawable.bg_pill_red)
         }
 
         holder.itemView.setOnClickListener {

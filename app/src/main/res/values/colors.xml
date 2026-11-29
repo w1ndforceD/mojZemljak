@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Postojeća paleta aplikacije (Slate + Emerald), centralizovana na jednom mestu -->
+
+    <!-- Pozadine i površine -->
+    <color name="mz_bg">#0F172A</color>
+    <color name="mz_surface">#1E293B</color>
+    <color name="mz_stroke">#334155</color>
+    <color name="mz_black">#000000</color>
+
+    <!-- Tekst -->
+    <color name="mz_text_primary">#FFFFFF</color>
+    <color name="mz_text_high">#E2E8F0</color>
+    <color name="mz_text_body">#CBD5E1</color>
+    <color name="mz_text_muted">#94A3B8</color>
+    <color name="mz_text_hint">#64748B</color>
+
+    <!-- Zelena (domaće / primarna akcija) -->
+    <color name="mz_green">#10B981</color>
+    <color name="mz_green_light">#34D399</color>
+    <color name="mz_green_dark">#065F46</color>
+    <color name="mz_green_deeper">#064E3B</color>
+    <color name="mz_green_line">#047857</color>
+    <color name="mz_green_text">#ECFDF5</color>
+
+    <!-- Crvena (strano / upozorenje) -->
+    <color name="mz_red">#EF4444</color>
+    <color name="mz_red_light">#F87171</color>
+    <color name="mz_red_soft">#FCA5A5</color>
+    <color name="mz_red_dark">#7F1D1D</color>
+    <color name="mz_red_deeper">#450A0A</color>
+    <color name="mz_red_text">#FEF2F2</color>
+
+    <!-- Plava (država kapitala) -->
+    <color name="mz_blue">#38BDF8</color>
+
+    <!-- Providne varijante istih boja (za "glass" i "tint" efekte) -->
+    <color name="mz_green_a12">#1F10B981</color>
+    <color name="mz_green_a20">#3310B981</color>
+    <color name="mz_green_a40">#6610B981</color>
+    <color name="mz_red_a12">#1FEF4444</color>
+    <color name="mz_red_a20">#33EF4444</color>
+    <color name="mz_red_a40">#66EF4444</color>
+    <color name="mz_blue_a16">#2938BDF8</color>
+    <color name="mz_surface_a80">#CC1E293B</color>
+    <color name="mz_white_a12">#1FFFFFFF</color>
+    <color name="mz_white_a20">#33FFFFFF</color>
+    <color name="mz_black_a60">#99000000</color>
+    <color name="mz_black_a80">#CC000000</color>
+</resources>

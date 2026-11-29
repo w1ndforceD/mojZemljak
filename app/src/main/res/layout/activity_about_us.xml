@@ -6,7 +6,7 @@
     android:id="@+id/mainAboutUs"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".AboutUsActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,36 +25,24 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromAboutUs"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:text="O aplikaciji"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="O aplikaciji" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -69,13 +57,55 @@
             android:paddingBottom="28dp">
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="20dp"
-                app:strokeColor="#10B981"
-                app:strokeWidth="1.5dp">
+                android:layout_marginBottom="14dp"
+                app:cardCornerRadius="28dp"
+                app:strokeColor="@color/mz_green_a40">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_gradient"
+                    android:orientation="vertical"
+                    android:padding="22dp">
+
+                    <TextView
+                        style="@style/MZ.Text.Display"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_title_styled" />
+
+                    <TextView
+                        style="@style/MZ.Text.Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_pill_green"
+                        android:drawableStart="@drawable/ic_check_sm"
+                        android:drawableTint="@color/mz_green_light"
+                        android:text="Verzija 1.0 • Novium Hackathon 2026"
+                        android:textColor="@color/mz_green_light" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="18dp"
+                        android:background="@color/mz_stroke" />
+
+                    <TextView
+                        style="@style/MZ.Text.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Misija aplikacije mojZemljak je transparentnost pri svakodnevnoj kupovini — da svaki kupac u sekundi zna kome ide njegov novac, ko je stvarni vlasnik brenda i šta se zapravo nalazi u proizvodu." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -84,67 +114,20 @@
                     android:padding="20dp">
 
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="mojZemljak"
-                        android:textColor="#FFFFFF"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Verzija 1.0 • Novium Hackathon 2026"
-                        android:textColor="#10B981"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="14dp"
-                        android:background="#334155" />
+                        android:drawableStart="@drawable/ic_group_sm"
+                        android:drawableTint="@color/mz_green_light"
+                        android:text="Razvojni tim" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:lineSpacingExtra="4dp"
-                        android:text="Misija aplikacije mojZemljak je transparentnost pri svakodnevnoj kupovini — da svaki kupac u sekundi zna kome ide njegov novac, ko je stvarni vlasnik brenda i šta se zapravo nalazi u proizvodu."
-                        android:textColor="#CBD5E1"
-                        android:textSize="14sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="18dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="RAZVOJNI TIM"
-                        android:textColor="#94A3B8"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingExtra="4dp"
-                        android:text="• UI / UX Arhitektura i integracija\n• Skener bar-kodova i kamera\n• Cloud Firestore baza podataka"
-                        android:textColor="#FFFFFF"
+                        android:layout_marginTop="12dp"
+                        android:lineSpacingExtra="8dp"
+                        android:text="•  UI / UX Arhitektura i integracija\n•  Skener bar-kodova i kamera\n•  Cloud Firestore baza podataka"
+                        android:textColor="@color/mz_text_high"
                         android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

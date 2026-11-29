@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">mojZemljak</string>
+    <!-- Naslov sa zelenim "Zemljak" (stilizovan string, bez dodatnih view-ova) -->
+    <string name="app_title_styled">moj<font color="#10B981">Zemljak</font></string>
 </resources>

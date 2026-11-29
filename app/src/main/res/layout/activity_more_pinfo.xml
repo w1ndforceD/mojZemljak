@@ -6,7 +6,7 @@
     android:id="@+id/mainMorePInfo"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".MorePInfoActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,20 +25,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromMoreInfo"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -48,20 +37,18 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/MZ.Text.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sastav i aditivi"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:text="Sastav i aditivi" />
 
             <TextView
                 android:id="@+id/tvMoreInfoProductName"
+                style="@style/MZ.Text.Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Naziv proizvoda"
-                android:textColor="#94A3B8"
-                android:textSize="13sp" />
+                android:layout_marginTop="2dp"
+                android:text="Naziv proizvoda" />
         </LinearLayout>
     </LinearLayout>
 
@@ -70,6 +57,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -85,34 +73,35 @@
 
             <!-- 1. ZELENA KARTICA: DOBRE SUPSTANCE -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#064E3B"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:strokeColor="#10B981"
-                app:strokeWidth="1.5dp">
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="@color/mz_green_deeper"
+                app:strokeColor="@color/mz_green_a40">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status_domestic"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <TextView
+                        style="@style/MZ.Text.Pill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="✓ DOBRE SUPSTANCE I PREDNOSTI"
-                        android:textColor="#34D399"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:background="@drawable/bg_pill_green"
+                        android:drawableStart="@drawable/ic_check_sm"
+                        android:drawableTint="@color/mz_green_light"
+                        android:text="DOBRE SUPSTANCE I PREDNOSTI"
+                        android:textColor="@color/mz_green_light" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="10dp"
-                        android:background="#047857" />
+                        android:layout_marginVertical="14dp"
+                        android:background="@color/mz_green_line" />
 
                     <LinearLayout
                         android:id="@+id/llGoodSubstancesList"
@@ -122,46 +111,46 @@
 
                         <TextView
                             android:id="@+id/tvGoodSubstancesFallback"
+                            style="@style/MZ.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:lineSpacingExtra="4dp"
                             android:text="• Nema unetih podataka o dobrim supstancama."
-                            android:textColor="#ECFDF5"
-                            android:textSize="14sp" />
+                            android:textColor="@color/mz_green_text" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 2. CRVENA KARTICA: LOŠE SUPSTANCE I ADITIVI -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#450A0A"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:strokeColor="#EF4444"
-                app:strokeWidth="1.5dp">
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="@color/mz_red_deeper"
+                app:strokeColor="@color/mz_red_a40">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status_foreign"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <TextView
+                        style="@style/MZ.Text.Pill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⚠ LOŠE SUPSTANCE I ADITIVI"
-                        android:textColor="#FCA5A5"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:background="@drawable/bg_pill_red"
+                        android:drawableStart="@drawable/ic_warning_sm"
+                        android:drawableTint="@color/mz_red_soft"
+                        android:text="LOŠE SUPSTANCE I ADITIVI"
+                        android:textColor="@color/mz_red_soft" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="10dp"
-                        android:background="#7F1D1D" />
+                        android:layout_marginVertical="14dp"
+                        android:background="@color/mz_red_a40" />
 
                     <LinearLayout
                         android:id="@+id/llBadSubstancesList"
@@ -171,32 +160,32 @@
 
                         <TextView
                             android:id="@+id/tvBadSubstancesFallback"
+                            style="@style/MZ.Text.Body"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:lineSpacingExtra="4dp"
                             android:text="• Nema prijavljenih štetnih supstanci ili aditiva."
-                            android:textColor="#FEF2F2"
-                            android:textSize="14sp" />
+                            android:textColor="@color/mz_red_text" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 3. NAPOMENA -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                app:cardCornerRadius="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_info_sm"
+                    android:drawablePadding="12dp"
+                    android:drawableTint="@color/mz_text_hint"
                     android:lineSpacingExtra="3dp"
-                    android:padding="14dp"
+                    android:padding="16dp"
                     android:text="Podaci o sastavu su informativnog karaktera i preuzimaju se sa deklaracije proizvođača."
-                    android:textColor="#94A3B8"
+                    android:textColor="@color/mz_text_muted"
                     android:textSize="12sp" />
             </com.google.android.material.card.MaterialCardView>
 

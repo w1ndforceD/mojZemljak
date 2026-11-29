@@ -6,7 +6,7 @@
     android:id="@+id/mainReport"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".ReportActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,20 +25,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromReport"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -48,18 +37,17 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/MZ.Text.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Prijava ili predlog"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:text="Prijava ili predlog" />
 
             <TextView
+                style="@style/MZ.Text.Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="Pomozi da baza bude tačna i potpuna"
-                android:textColor="#94A3B8"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
@@ -69,6 +57,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -83,14 +72,10 @@
             android:paddingBottom="28dp">
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="18dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -100,111 +85,95 @@
 
                     <!-- Tip prijave -->
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="8dp"
-                        android:text="Šta želiš da pošalješ?"
-                        android:textColor="#CBD5E1"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="10dp"
+                        android:text="Šta želiš da pošalješ?" />
 
                     <RadioGroup
                         android:id="@+id/rgReportType"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
+                        android:layout_marginBottom="20dp"
                         android:orientation="vertical">
 
                         <RadioButton
                             android:id="@+id/rbMissingProduct"
+                            style="@style/Widget.MZ.RadioOption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:buttonTint="#10B981"
+                            android:layout_marginBottom="10dp"
                             android:checked="true"
-                            android:text="Predloži novi proizvod (nema ga u bazi)"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp" />
+                            android:text="Predloži novi proizvod (nema ga u bazi)" />
 
                         <RadioButton
                             android:id="@+id/rbWrongInfo"
+                            style="@style/Widget.MZ.RadioOption"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:buttonTint="#10B981"
-                            android:text="Prijavi netačne podatke o vlasniku / sastavu"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp" />
+                            android:text="Prijavi netačne podatke o vlasniku / sastavu" />
                     </RadioGroup>
 
                     <!-- Bar-kod -->
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:text="Bar-kod proizvoda (opciono ako ne znaš)"
-                        android:textColor="#CBD5E1"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="8dp"
+                        android:text="Bar-kod proizvoda (opciono ako ne znaš)" />
 
                     <EditText
                         android:id="@+id/etReportBarcode"
+                        style="@style/Widget.MZ.Input"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginBottom="14dp"
-                        android:background="@drawable/bg_input_field"
+                        android:layout_height="52dp"
+                        android:layout_marginBottom="18dp"
+                        android:fontFamily="monospace"
                         android:hint="npr. 8600101234567"
+                        android:importantForAutofill="no"
                         android:inputType="number"
                         android:maxLength="13"
-                        android:paddingHorizontal="14dp"
-                        android:singleLine="true"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#64748B"
-                        android:textSize="15sp" />
+                        android:singleLine="true" />
 
                     <!-- Naziv proizvoda -->
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:text="Naziv proizvoda i brend"
-                        android:textColor="#CBD5E1"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="8dp"
+                        android:text="Naziv proizvoda i brend" />
 
                     <EditText
                         android:id="@+id/etReportProductName"
+                        style="@style/Widget.MZ.Input"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginBottom="14dp"
-                        android:background="@drawable/bg_input_field"
+                        android:layout_height="52dp"
+                        android:layout_marginBottom="18dp"
                         android:hint="npr. Plazma keks 150g - Bambi"
+                        android:importantForAutofill="no"
                         android:inputType="textCapSentences"
-                        android:paddingHorizontal="14dp"
-                        android:singleLine="true"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#64748B"
-                        android:textSize="15sp" />
+                        android:singleLine="true" />
 
                     <!-- Napomena / Opis greške -->
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:text="Komentar ili opis greške"
-                        android:textColor="#CBD5E1"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="8dp"
+                        android:text="Komentar ili opis greške" />
 
                     <EditText
                         android:id="@+id/etReportComment"
+                        style="@style/Widget.MZ.Input"
                         android:layout_width="match_parent"
-                        android:layout_height="110dp"
-                        android:background="@drawable/bg_input_field"
+                        android:layout_height="120dp"
                         android:gravity="top|start"
                         android:hint="Napiši ko je vlasnik, šta nije tačno ili dodaj napomenu..."
+                        android:importantForAutofill="no"
                         android:inputType="textMultiLine|textCapSentences"
-                        android:padding="14dp"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#64748B"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingVertical="14dp"
                         android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -212,15 +181,12 @@
             <!-- Dugme za slanje prijave u Firestore -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubmitReport"
+                style="@style/Widget.MZ.Button.Primary"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="58dp"
                 android:text="Pošalji u bazu"
-                android:textAllCaps="false"
-                android:textColor="#0F172A"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:backgroundTint="#10B981"
-                app:cornerRadius="16dp" />
+                app:cornerRadius="18dp"
+                app:icon="@drawable/ic_send" />
 
         </LinearLayout>
     </ScrollView>

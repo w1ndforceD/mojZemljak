@@ -1,7 +1,7 @@
 package com.example.mojzemljak
 
 import android.content.Intent
-import android.graphics.Color
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +9,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import com.example.mojzemljak.database.FirebaseDatabaseHelper
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -134,16 +136,20 @@ class ProductInfoActivity : AppCompatActivity() {
         val cardStatus = findViewById<MaterialCardView>(R.id.cardOwnershipStatus)
         val tvStatusBadge = findViewById<TextView>(R.id.tvStatusBadge)
 
+        val llOwnershipContent = findViewById<LinearLayout>(R.id.llOwnershipContent)
+
         if (isDomestic) {
-            cardStatus.setCardBackgroundColor(Color.parseColor("#065F46"))
-            cardStatus.strokeColor = Color.parseColor("#10B981")
-            tvStatusBadge.text = "✓ DOMAĆE VLASNIŠTVO"
-            tvStatusBadge.setTextColor(Color.parseColor("#34D399"))
+            cardStatus.setCardBackgroundColor(color(R.color.mz_green_dark))
+            cardStatus.strokeColor = color(R.color.mz_green)
+            llOwnershipContent.setBackgroundResource(R.drawable.bg_status_domestic)
+            styleStatusBadge(tvStatusBadge, "DOMAĆE VLASNIŠTVO", R.drawable.ic_check_sm,
+                R.drawable.bg_pill_green, R.color.mz_green_light)
         } else {
-            cardStatus.setCardBackgroundColor(Color.parseColor("#7F1D1D"))
-            cardStatus.strokeColor = Color.parseColor("#EF4444")
-            tvStatusBadge.text = "✕ STRANI VLASNIK KAPITALA"
-            tvStatusBadge.setTextColor(Color.parseColor("#FCA5A5"))
+            cardStatus.setCardBackgroundColor(color(R.color.mz_red_dark))
+            cardStatus.strokeColor = color(R.color.mz_red)
+            llOwnershipContent.setBackgroundResource(R.drawable.bg_status_foreign)
+            styleStatusBadge(tvStatusBadge, "STRANI VLASNIK KAPITALA", R.drawable.ic_close_sm,
+                R.drawable.bg_pill_red, R.color.mz_red_soft)
         }
 
         findViewById<TextView>(R.id.tvProductName).text = name
@@ -155,8 +161,8 @@ class ProductInfoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvOriginCountry).text = originCountry
         findViewById<TextView>(R.id.tvProductDescription).text = description
 
-        findViewById<TextView>(R.id.tvGoodCountBadge).text = "✓ Dobre supstance: ${goodSubstances.size}"
-        findViewById<TextView>(R.id.tvBadCountBadge).text = "⚠ Loše supstance: ${badSubstances.size}"
+        findViewById<TextView>(R.id.tvGoodCountBadge).text = "Dobre: ${goodSubstances.size}"
+        findViewById<TextView>(R.id.tvBadCountBadge).text = "Loše: ${badSubstances.size}"
 
         val localItem = LocalProductItem(barcode, name, brand, category, isDomestic)
         if (saveToHistory) storageManager.addToHistory(localItem)
@@ -194,15 +200,31 @@ class ProductInfoActivity : AppCompatActivity() {
 
     private fun bindFavoriteButton(localItem: LocalProductItem) {
         val btnFav = findViewById<MaterialButton>(R.id.btnToggleFavorite)
-        btnFav.text = if (storageManager.isFavorite(localItem.barcode)) "♥" else "♡"
+        setFavoriteIcon(btnFav, storageManager.isFavorite(localItem.barcode))
 
         btnFav.setOnClickListener {
             val isNowFav = storageManager.toggleFavorite(localItem)
-            btnFav.text = if (isNowFav) "♥" else "♡"
+            setFavoriteIcon(btnFav, isNowFav)
             val msg = if (isNowFav) "Dodato u omiljene" else "Uklonjeno iz omiljenih"
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
         }
     }
+
+    private fun setFavoriteIcon(button: MaterialButton, isFavorite: Boolean) {
+        button.setIconResource(if (isFavorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border)
+    }
+
+    // Pill bedž vlasništva: tekst, ikonica, pozadina i boja zavise od toga da li je domaće ili strano
+    private fun styleStatusBadge(badge: TextView, text: String, iconRes: Int, backgroundRes: Int, colorRes: Int) {
+        val tint = color(colorRes)
+        badge.text = text
+        badge.setTextColor(tint)
+        badge.setBackgroundResource(backgroundRes)
+        badge.setCompoundDrawablesRelativeWithIntrinsicBounds(iconRes, 0, 0, 0)
+        TextViewCompat.setCompoundDrawableTintList(badge, ColorStateList.valueOf(tint))
+    }
+
+    private fun color(resId: Int): Int = ContextCompat.getColor(this, resId)
 
     private fun setupButtons() {
         findViewById<MaterialButton>(R.id.btnBackFromInfo).setOnClickListener {

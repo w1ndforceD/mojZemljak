@@ -6,7 +6,7 @@
     android:id="@+id/mainHowToUse"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".HowToUseActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,36 +25,24 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromHowToUse"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:text="Kako se koristi?"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="Kako se koristi?" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -70,106 +58,100 @@
 
             <!-- Korak 1 -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="18dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <TextView
+                        style="@style/MZ.Text.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_step_scan"
+                        android:drawablePadding="12dp"
+                        android:drawableTint="@color/mz_green_light"
+                        android:gravity="center_vertical"
                         android:text="1. Skeniraj ili unesi bar-kod"
-                        android:textColor="#10B981"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/mz_green_light" />
 
                     <TextView
+                        style="@style/MZ.Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="Klikni na 'Skeniraj bar-kod' i uperi kameru u bar-kod na ambalaži, ili ručno ukucaj cifre na početnom ekranu."
-                        android:textColor="#CBD5E1"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="10dp"
+                        android:text="Klikni na 'Skeniraj bar-kod' i uperi kameru u bar-kod na ambalaži, ili ručno ukucaj cifre na početnom ekranu." />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Korak 2 -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="18dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <TextView
+                        style="@style/MZ.Text.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_step_owner"
+                        android:drawablePadding="12dp"
+                        android:drawableTint="@color/mz_green_light"
+                        android:gravity="center_vertical"
                         android:text="2. Razlikuj zemlju proizvodnje i vlasnika"
-                        android:textColor="#10B981"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/mz_green_light" />
 
                     <TextView
+                        style="@style/MZ.Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="Bar-kod 860 označava da je proizvod registrovan u Srbiji, ali mojZemljak ti pokazuje da li je kompanija i dalje u domaćem ili stranom vlasništvu."
-                        android:textColor="#CBD5E1"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="10dp"
+                        android:text="Bar-kod 860 označava da je proizvod registrovan u Srbiji, ali mojZemljak ti pokazuje da li je kompanija i dalje u domaćem ili stranom vlasništvu." />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Korak 3 -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="18dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <TextView
+                        style="@style/MZ.Text.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_step_composition"
+                        android:drawablePadding="12dp"
+                        android:drawableTint="@color/mz_green_light"
+                        android:gravity="center_vertical"
                         android:text="3. Proveri sastav i domaće zamene"
-                        android:textColor="#10B981"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/mz_green_light" />
 
                     <TextView
+                        style="@style/MZ.Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingExtra="3dp"
-                        android:text="Pogledaj dobre i loše supstance u proizvodu, izaberi domaću alternativu iz iste kategorije i sačuvaj omiljene artikle za sledeću kupovinu."
-                        android:textColor="#CBD5E1"
-                        android:textSize="14sp" />
+                        android:layout_marginTop="10dp"
+                        android:text="Pogledaj dobre i loše supstance u proizvodu, izaberi domaću alternativu iz iste kategorije i sačuvaj omiljene artikle za sledeću kupovinu." />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

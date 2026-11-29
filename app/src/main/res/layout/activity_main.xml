@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".MainActivity">
 
     <!-- GORNJA TRAKA (Header) -->
@@ -17,8 +17,8 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="12dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -31,213 +31,175 @@
 
             <TextView
                 android:id="@+id/tvAppTitle"
+                style="@style/MZ.Text.Display"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="mojZemljak"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:text="@string/app_title_styled" />
 
             <TextView
+                style="@style/MZ.Text.Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Saznaj ko zaista stoji iza brenda"
-                android:textColor="#94A3B8"
-                android:textSize="13sp" />
+                android:layout_marginTop="2dp"
+                android:text="Saznaj ko zaista stoji iza brenda" />
         </LinearLayout>
 
         <!-- Dugme Pretraga (SearchActivity) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSearch"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
+            style="@style/Widget.MZ.IconButton"
             android:layout_marginEnd="8dp"
             android:contentDescription="Pretraga proizvoda"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp"
-            app:icon="@android:drawable/ic_menu_search"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="22dp"
-            app:iconTint="#FFFFFF" />
+            app:icon="@drawable/ic_search" />
 
         <!-- Dugme Uputstvo (HowToUseActivity) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHowToUse"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
+            style="@style/Widget.MZ.IconButton"
             android:layout_marginEnd="8dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="\?"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            android:contentDescription="Kako se koristi"
+            app:icon="@drawable/ic_help" />
 
         <!-- Dugme O nama (AboutUsActivity) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAboutUs"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="i"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="O aplikaciji"
+            app:icon="@drawable/ic_info" />
     </LinearLayout>
 
     <!-- MALA KARTICA SA STATISTIKOM KORPE (čita iz lokalne istorije) -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardStats"
+        style="@style/Widget.MZ.Card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="4dp"
-        app:cardBackgroundColor="#1E293B"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="2dp"
+        app:cardCornerRadius="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/topBar"
-        app:strokeColor="#334155"
-        app:strokeWidth="1dp">
+        app:layout_constraintTop_toBottomOf="@+id/topBar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
             android:paddingVertical="12dp">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Tvoj udeo domaćih proizvoda:"
-                android:textColor="#CBD5E1"
-                android:textSize="13sp" />
+                android:drawableStart="@drawable/ic_pie_chart_sm"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/mz_green_light"
+                android:gravity="center_vertical"
+                android:text="Tvoj udeo domaćih proizvoda"
+                android:textColor="@color/mz_text_body"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvDomesticScore"
+                style="@style/MZ.Text.Pill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_green"
+                android:minWidth="56dp"
+                android:paddingStart="12dp"
                 android:text="0%"
-                android:textColor="#10B981"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textColor="@color/mz_green_light"
+                android:textSize="15sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <!-- GLAVNA HERO KARTICA ZA POKRETANJE SCANNER ACTIVITY-JA -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardHeroScan"
+        style="@style/Widget.MZ.Card"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="14dp"
         android:layout_marginBottom="14dp"
-        app:cardBackgroundColor="#1E293B"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="6dp"
+        app:cardCornerRadius="28dp"
         app:layout_constraintBottom_toTopOf="@+id/cardManualInput"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cardStats"
-        app:strokeColor="#334155"
-        app:strokeWidth="1dp">
+        app:strokeColor="@color/mz_green_a40">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="@drawable/bg_hero_gradient"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="24dp">
 
             <!-- Dekorativni kružni bedž sa ikonicom -->
             <FrameLayout
-                android:layout_width="76dp"
-                android:layout_height="76dp"
-                android:layout_marginBottom="18dp"
-                android:background="@drawable/bg_scan_frame">
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_icon_badge">
 
                 <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_gravity="center"
                     android:contentDescription="Ikona skenera"
-                    android:src="@android:drawable/ic_menu_camera"
-                    app:tint="#10B981" />
+                    android:src="@drawable/ic_barcode_scan"
+                    app:tint="@color/mz_green_light" />
             </FrameLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:letterSpacing="-0.01"
                 android:text="Proveri pre kupovine"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
+                android:textColor="@color/mz_text_primary"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
+                style="@style/MZ.Text.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="26dp"
+                android:layout_marginBottom="24dp"
                 android:gravity="center"
-                android:lineSpacingExtra="3dp"
+                android:maxWidth="300dp"
                 android:text="Otvori kameru, skeniraj bar-kod artikla i odmah vidi pravog vlasnika brenda, sastav i domaće alternative."
-                android:textColor="#94A3B8"
-                android:textSize="14sp" />
+                android:textColor="@color/mz_text_muted" />
 
             <!-- Otvara ScannerActivity -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenScanner"
+                style="@style/Widget.MZ.Button.Primary"
                 android:layout_width="match_parent"
-                android:layout_height="62dp"
+                android:layout_height="60dp"
                 android:text="Skeniraj bar-kod"
-                android:textAllCaps="false"
-                android:textColor="#0F172A"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:backgroundTint="#10B981"
-                app:cornerRadius="16dp" />
+                android:textSize="17sp"
+                app:cornerRadius="18dp"
+                app:icon="@drawable/ic_arrow_forward"
+                app:iconGravity="textEnd" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <!-- KARTICA ZA RUČNI UNOS BAR-KODA -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardManualInput"
+        style="@style/Widget.MZ.Card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="14dp"
-        app:cardBackgroundColor="#1E293B"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="4dp"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="#334155"
-        app:strokeWidth="1dp">
+        app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -246,13 +208,12 @@
             android:padding="16dp">
 
             <TextView
+                style="@style/MZ.Text.Overline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Ili unesi broj bar-koda ručno"
-                android:textColor="#CBD5E1"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="10dp"
+                android:drawableStart="@drawable/ic_keyboard_sm"
+                android:text="Ili unesi broj bar-koda ručno" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -262,82 +223,74 @@
 
                 <EditText
                     android:id="@+id/etBarcodeInput"
+                    style="@style/Widget.MZ.Input"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
                     android:layout_marginEnd="10dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_input_field"
-                    android:hint="npr. 8600101234567"
+                    android:fontFamily="monospace"
+                    android:hint="8600101234567"
                     android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
                     android:inputType="number"
+                    android:letterSpacing="0.06"
                     android:maxLength="13"
-                    android:paddingHorizontal="14dp"
-                    android:singleLine="true"
-                    android:textColor="#FFFFFF"
-                    android:textColorHint="#64748B"
-                    android:textSize="15sp" />
+                    android:singleLine="true" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSearchBarcode"
+                    style="@style/Widget.MZ.Button.Primary"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="52dp"
+                    android:paddingHorizontal="20dp"
                     android:text="Proveri"
-                    android:textAllCaps="false"
-                    android:textColor="#0F172A"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="#10B981"
-                    app:cornerRadius="12dp" />
+                    android:textSize="15sp"
+                    app:cornerRadius="14dp" />
             </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- DONJA NAVIGACIJA (Istorija, Omiljeni, Prijavi) -->
+    <!-- DONJA NAVIGACIJA (Istorija, Omiljeni, Prijavi) — plutajuća traka -->
     <LinearLayout
         android:id="@+id/bottomNavContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#1E293B"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="8dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="10dp"
+        android:padding="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNavHistory"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MZ.Button.Nav"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="62dp"
             android:layout_weight="1"
             android:text="Istorija"
-            android:textAllCaps="false"
-            android:textColor="#E2E8F0"
-            android:textSize="14sp" />
+            app:icon="@drawable/ic_history" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNavFavorites"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MZ.Button.Nav"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="62dp"
             android:layout_weight="1"
             android:text="Omiljeni"
-            android:textAllCaps="false"
-            android:textColor="#10B981"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            app:icon="@drawable/ic_favorite" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNavReport"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MZ.Button.Nav"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="62dp"
             android:layout_weight="1"
             android:text="Prijavi"
-            android:textAllCaps="false"
-            android:textColor="#E2E8F0"
-            android:textSize="14sp" />
+            app:icon="@drawable/ic_flag" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

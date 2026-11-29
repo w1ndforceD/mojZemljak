@@ -6,7 +6,7 @@
     android:id="@+id/mainProductInfo"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".ProductInfoActivity">
 
     <!-- GORNJA TRAKA (Nazad + Naslov + Omiljeni) -->
@@ -25,53 +25,34 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromInfo"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginHorizontal="14dp"
             android:layout_weight="1"
-            android:text="Detalji proizvoda"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="Detalji proizvoda" />
 
+        <!-- Ikonicu (prazno / puno srce) menja ProductInfoActivity -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnToggleFavorite"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="♡"
-            android:textColor="#10B981"
-            android:textSize="20sp"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Omiljeni"
+            app:icon="@drawable/ic_favorite_border"
+            app:iconTint="@color/mz_green_light" />
     </LinearLayout>
 
     <!-- SKROLUJUĆI SADRŽAJ -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:clipToPadding="false"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -85,41 +66,46 @@
             android:paddingTop="6dp"
             android:paddingBottom="28dp">
 
-            <!-- 1. STATUSNI BEDŽ (Vlasništvo kapitala: #065F46 za domaći, #7F1D1D za strani) -->
+            <!-- 1. STATUSNI BEDŽ (gradijent i boje menja ProductInfoActivity: zeleno domaće, crveno strano) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardOwnershipStatus"
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
-                app:cardBackgroundColor="#065F46"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:strokeColor="#10B981"
-                app:strokeWidth="1.5dp">
+                app:cardBackgroundColor="@color/mz_green_dark"
+                app:cardCornerRadius="28dp"
+                app:strokeColor="@color/mz_green"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
+                    android:id="@+id/llOwnershipContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status_domestic"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:id="@+id/tvStatusBadge"
+                        style="@style/MZ.Text.Pill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="✓ DOMAĆE VLASNIŠTVO"
-                        android:textColor="#34D399"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:background="@drawable/bg_pill_green"
+                        android:drawableStart="@drawable/ic_check_sm"
+                        android:drawableTint="@color/mz_green_light"
+                        android:text="DOMAĆE VLASNIŠTVO"
+                        android:textColor="@color/mz_green_light" />
 
                     <TextView
                         android:id="@+id/tvProductName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="14dp"
+                        android:letterSpacing="-0.01"
                         android:text="Naziv proizvoda"
-                        android:textColor="#FFFFFF"
-                        android:textSize="22sp"
+                        android:textColor="@color/mz_text_primary"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -128,52 +114,50 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Brend • Kategorija"
-                        android:textColor="#E2E8F0"
-                        android:textSize="14sp" />
+                        android:textColor="@color/mz_text_high"
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tvBarcodeValue"
+                        style="@style/MZ.Text.Pill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_pill_glass"
+                        android:drawableStart="@drawable/ic_barcode_sm"
+                        android:drawableTint="@color/mz_text_muted"
+                        android:fontFamily="monospace"
                         android:text="Bar-kod: 8600000000000"
-                        android:textColor="#94A3B8"
-                        android:textSize="12sp" />
+                        android:textColor="@color/mz_text_body"
+                        android:textStyle="normal" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 1a. DUGME ZA SLIČNE DOMAĆE PROIZVODE (vidljivo samo kad je isDomestic == false) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShowSimilarProducts"
+                style="@style/Widget.MZ.Button.Primary"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="56dp"
                 android:layout_marginBottom="14dp"
                 android:text="Prikaži slične srpske proizvode"
-                android:textAllCaps="false"
-                android:textColor="#0F172A"
                 android:textSize="15sp"
-                android:textStyle="bold"
                 android:visibility="gone"
-                app:backgroundTint="#10B981"
-                app:cornerRadius="14dp"
+                app:icon="@drawable/ic_shopping_bag"
                 tools:visibility="visible" />
 
             <!-- 2. RAZDVOJENO: STVARNI VLASNIK (I DRŽAVA KAPITALA) VS. ZEMLJA PROIZVODNJE -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="16dp">
 
                     <!-- Dva stupca: Levo = Vlasnik & država kapitala, Desno = Zemlja proizvodnje -->
                     <LinearLayout
@@ -185,38 +169,38 @@
                         <!-- Levi blok: Vlasnik -->
                         <LinearLayout
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_marginEnd="10dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_input_field"
+                            android:background="@drawable/bg_tile"
                             android:orientation="vertical"
-                            android:padding="12dp">
+                            android:padding="14dp">
 
                             <TextView
+                                style="@style/MZ.Text.Overline"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="STVARNI VLASNIK"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                                android:drawableStart="@drawable/ic_business_sm"
+                                android:text="Stvarni vlasnik"
+                                android:textSize="10sp" />
 
                             <TextView
                                 android:id="@+id/tvOwnerCompany"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="8dp"
                                 android:text="Naziv kompanije"
-                                android:textColor="#FFFFFF"
-                                android:textSize="15sp"
+                                android:textColor="@color/mz_text_primary"
+                                android:textSize="16sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/tvOwnerCountry"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
+                                android:layout_marginTop="4dp"
                                 android:text="Država: Srbija"
-                                android:textColor="#38BDF8"
+                                android:textColor="@color/mz_blue"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -224,37 +208,37 @@
                         <!-- Desni blok: Zemlja proizvodnje -->
                         <LinearLayout
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_input_field"
+                            android:background="@drawable/bg_tile"
                             android:orientation="vertical"
-                            android:padding="12dp">
+                            android:padding="14dp">
 
                             <TextView
+                                style="@style/MZ.Text.Overline"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="ZEMLJA POREKLA"
-                                android:textColor="#94A3B8"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                                android:drawableStart="@drawable/ic_public_sm"
+                                android:text="Zemlja porekla"
+                                android:textSize="10sp" />
 
                             <TextView
                                 android:id="@+id/tvOriginCountry"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="8dp"
                                 android:text="Srbija"
-                                android:textColor="#10B981"
-                                android:textSize="15sp"
+                                android:textColor="@color/mz_green"
+                                android:textSize="16sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/tvBarcodePrefixInfo"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
+                                android:layout_marginTop="4dp"
                                 android:text="Mesto proizvodnje"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/mz_text_muted"
                                 android:textSize="12sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -262,39 +246,32 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="14dp"
-                        android:background="#334155" />
+                        android:layout_marginVertical="16dp"
+                        android:background="@color/mz_stroke" />
 
                     <TextView
+                        style="@style/MZ.Text.Overline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="4dp"
-                        android:text="OBJAŠNJENJE I POZADINA BRENDA"
-                        android:textColor="#94A3B8"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="6dp"
+                        android:text="Objašnjenje i pozadina brenda"
+                        android:textSize="10sp" />
 
                     <TextView
                         android:id="@+id/tvProductDescription"
+                        style="@style/MZ.Text.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:lineSpacingExtra="3dp"
-                        android:text="Kratko objašnjenje o poreklu proizvoda, fabrici i vlasničkoj strukturi brenda."
-                        android:textColor="#CBD5E1"
-                        android:textSize="14sp" />
+                        android:text="Kratko objašnjenje o poreklu proizvoda, fabrici i vlasničkoj strukturi brenda." />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 3. BRZI PREGLED SASTAVA + DUGME ZA MORE_P_INFO_VIEW -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.MZ.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#1E293B"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeColor="#334155"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -305,56 +282,67 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
+                        android:layout_marginBottom="14dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/tvGoodCountBadge"
+                            android:gravity="center_vertical"
+                            android:paddingStart="14dp"
+                            style="@style/MZ.Text.Pill"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginEnd="10dp"
                             android:layout_weight="1"
-                            android:text="✓ Dobre supstance: 0"
-                            android:textColor="#34D399"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:background="@drawable/bg_pill_green"
+                            android:drawableStart="@drawable/ic_check_sm"
+                            android:drawableTint="@color/mz_green_light"
+                            android:paddingVertical="10dp"
+                            android:text="Dobre: 0"
+                            android:textColor="@color/mz_green_light"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/tvBadCountBadge"
+                            android:gravity="center_vertical"
+                            android:paddingStart="14dp"
+                            style="@style/MZ.Text.Pill"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="⚠ Loše supstance: 0"
-                            android:textColor="#F87171"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:background="@drawable/bg_pill_red"
+                            android:drawableStart="@drawable/ic_warning_sm"
+                            android:drawableTint="@color/mz_red_light"
+                            android:paddingVertical="10dp"
+                            android:text="Loše: 0"
+                            android:textColor="@color/mz_red_light"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnMoreProductInfo"
+                        style="@style/Widget.MZ.Button.Tonal"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
+                        android:layout_height="54dp"
                         android:text="Više o sastavu i aditivima"
-                        android:textAllCaps="false"
-                        android:textColor="#0F172A"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        app:backgroundTint="#10B981"
-                        app:cornerRadius="14dp" />
+                        app:icon="@drawable/ic_science" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- 4. SEKCIJA ZA DOMAĆE ALTERNATIVE -->
             <TextView
                 android:id="@+id/tvAlternativesHeader"
+                style="@style/MZ.Text.CardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:text="Domaće alternative iz iste kategorije"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="12dp"
+                android:drawableStart="@drawable/ic_check_sm"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/mz_green_light"
+                android:gravity="center_vertical"
+                android:text="Domaće alternative iz iste kategorije" />
 
             <LinearLayout
                 android:id="@+id/llAlternativesContainer"
@@ -366,15 +354,11 @@
             <!-- 5. DUGME ZA PRIJAVU GREŠKE (ReportActivity) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnReportWrongInfo"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.MZ.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:text="Nešto ne valja? Prijavi grešku"
-                android:textAllCaps="false"
-                android:textColor="#94A3B8"
-                android:textSize="14sp"
-                app:cornerRadius="14dp"
-                app:strokeColor="#334155" />
+                app:icon="@drawable/ic_flag" />
 
         </LinearLayout>
     </ScrollView>

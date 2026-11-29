@@ -6,7 +6,7 @@
     android:id="@+id/mainSearch"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".SearchActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,50 +25,34 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromSearch"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:text="Pretraga proizvoda"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="Pretraga proizvoda" />
     </LinearLayout>
 
     <!-- SEARCH BAR -->
     <EditText
         android:id="@+id/etSearch"
+        style="@style/Widget.MZ.Input"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="54dp"
         android:layout_marginHorizontal="20dp"
-        android:background="@drawable/bg_input_field"
-        android:drawableStart="@android:drawable/ic_menu_search"
-        android:drawablePadding="8dp"
+        android:layout_marginTop="4dp"
+        android:drawableStart="@drawable/ic_search_sm"
         android:hint="Naziv, brend, kategorija ili bar-kod"
         android:imeOptions="actionSearch"
         android:importantForAutofill="no"
         android:inputType="text"
-        android:paddingHorizontal="12dp"
+        android:paddingStart="14dp"
         android:singleLine="true"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#64748B"
-        android:textSize="15sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topBarSearch" />
@@ -81,7 +65,9 @@
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
         android:paddingHorizontal="20dp"
+        android:paddingTop="4dp"
         android:paddingBottom="24dp"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -90,9 +76,9 @@
 
     <ProgressBar
         android:id="@+id/progressSearch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:indeterminateTint="#10B981"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:indeterminateTint="@color/mz_green"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -102,12 +88,10 @@
     <!-- PRAZNO STANJE -->
     <TextView
         android:id="@+id/tvEmptySearch"
+        style="@style/MZ.Text.EmptyState"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
-        android:gravity="center"
-        android:textColor="#94A3B8"
-        android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

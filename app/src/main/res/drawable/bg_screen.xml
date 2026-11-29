@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pozadina svih ekrana: tamna osnova (#0F172A) + blagi zeleni i plavi sjaj -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/mz_bg" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="1.0"
+                android:centerY="0.0"
+                android:endColor="#0010B981"
+                android:gradientRadius="420dp"
+                android:startColor="#2410B981"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.0"
+                android:centerY="1.0"
+                android:endColor="#0038BDF8"
+                android:gradientRadius="360dp"
+                android:startColor="#1438BDF8"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

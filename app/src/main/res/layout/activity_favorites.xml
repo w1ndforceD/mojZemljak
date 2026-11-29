@@ -6,7 +6,7 @@
     android:id="@+id/mainFavorites"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A"
+    android:background="@drawable/bg_screen"
     tools:context=".FavoritesActivity">
 
     <!-- GORNJA TRAKA -->
@@ -25,30 +25,17 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBackFromFavorites"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:padding="0dp"
-            android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1E293B"
-            app:cornerRadius="12dp" />
+            style="@style/Widget.MZ.IconButton"
+            android:contentDescription="Nazad"
+            app:icon="@drawable/ic_arrow_back" />
 
         <TextView
+            style="@style/MZ.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:text="Omiljeni proizvodi"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:text="Omiljeni proizvodi" />
     </LinearLayout>
 
     <!-- LISTA OMILJENIH PROIZVODA -->
@@ -60,6 +47,7 @@
         android:paddingHorizontal="20dp"
         android:paddingTop="8dp"
         android:paddingBottom="24dp"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -69,12 +57,12 @@
     <!-- PRAZNO STANJE -->
     <TextView
         android:id="@+id/tvEmptyFavorites"
+        style="@style/MZ.Text.EmptyState"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:layout_marginHorizontal="32dp"
+        android:drawableTop="@drawable/ic_empty_favorite"
         android:text="Nemaš sačuvanih omiljenih proizvoda.\nKlikni na ♡ na ekranu detalja da sačuvaš proizvod."
-        android:textColor="#94A3B8"
-        android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

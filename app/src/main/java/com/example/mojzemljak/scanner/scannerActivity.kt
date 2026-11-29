@@ -107,7 +107,7 @@ class ScannerActivity : AppCompatActivity() {
                 if (camera.cameraInfo.hasFlashUnit()) {
                     isFlashlightOn = !isFlashlightOn
                     camera.cameraControl.enableTorch(isFlashlightOn)
-                    btnFlash.text = if (isFlashlightOn) "⚡ Ugasi blic" else "⚡ Upali blic"
+                    btnFlash.text = if (isFlashlightOn) "Ugasi blic" else "Upali blic"
                 } else {
                     Toast.makeText(this, "Blic nije dostupan na ovom uređaju", Toast.LENGTH_SHORT).show()
                 }
