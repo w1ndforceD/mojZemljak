@@ -39,7 +39,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -60,5 +59,6 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    // Potrebno za ListenableFuture iz ProcessCameraProvider.getInstance() (scannerActivity.kt)
     implementation("com.google.guava:guava:33.3.1-android")
 }

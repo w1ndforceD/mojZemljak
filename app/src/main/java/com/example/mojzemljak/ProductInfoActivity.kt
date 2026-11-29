@@ -21,6 +21,8 @@ class ProductInfoActivity : AppCompatActivity() {
     private var currentName: String = "Učitavanje..."
     private var currentGoodSubstances: ArrayList<String> = arrayListOf()
     private var currentBadSubstances: ArrayList<String> = arrayListOf()
+    // false dok se proizvod ne učita iz baze; određuje tip prijave ("novi proizvod" ili "netačni podaci")
+    private var isProductFound = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +39,7 @@ class ProductInfoActivity : AppCompatActivity() {
             onFound = { product, alternatives ->
                 // Firestore callback može stići nakon što je korisnik već izašao sa ekrana
                 if (isFinishing || isDestroyed) return@getProductByBarcode
+                isProductFound = true
                 displayProduct(
                     barcode = product.barcode,
                     name = product.name,
@@ -218,8 +221,15 @@ class ProductInfoActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnReportWrongInfo).setOnClickListener {
             val intent = Intent(this, ReportActivity::class.java).apply {
                 putExtra("EXTRA_BARCODE", currentBarcode)
-                putExtra("EXTRA_NAME", currentName)
-                putExtra("EXTRA_IS_WRONG_INFO", true)
+                if (isProductFound) {
+                    // Proizvod postoji u bazi → prijava netačnih podataka, naziv je poznat
+                    putExtra("EXTRA_NAME", currentName)
+                    putExtra("EXTRA_IS_WRONG_INFO", true)
+                } else {
+                    // Proizvoda nema u bazi → predlog novog proizvoda; naziv unosi korisnik
+                    // (ne šaljemo placeholder "Proizvod (bar-kod)")
+                    putExtra("EXTRA_IS_WRONG_INFO", false)
+                }
             }
             startActivity(intent)
         }

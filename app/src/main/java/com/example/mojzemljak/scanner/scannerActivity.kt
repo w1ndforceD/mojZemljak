@@ -3,6 +3,7 @@ package com.example.mojzemljak.scanner
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.widget.Toast
@@ -76,7 +77,13 @@ class ScannerActivity : AppCompatActivity() {
 
             barcodeAnalyzer = BarcodeAnalyzer { barcode ->
                 runOnUiThread {
-                    previewView.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                    // CONFIRM postoji tek od Androida 11 (API 30); na starijim koristimo VIRTUAL_KEY
+                    val haptic = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        HapticFeedbackConstants.CONFIRM
+                    } else {
+                        HapticFeedbackConstants.VIRTUAL_KEY
+                    }
+                    previewView.performHapticFeedback(haptic)
                     val resultIntent = Intent().apply {
                         putExtra(EXTRA_BARCODE, barcode)
                     }

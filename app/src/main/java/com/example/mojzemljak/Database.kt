@@ -1,7 +1,5 @@
 package com.example.mojzemljak.database
 
-import android.util.Log
-import android.widget.TextView
 import com.example.mojzemljak.LocalProductItem
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.PropertyName
@@ -37,23 +35,6 @@ fun FirestoreProduct.toLocalItem() = LocalProductItem(
     category = category,
     isDomestic = isDomestic
 )
-
-// Kolegina originalna test funkcija (ostavljamo je da mu ništa ne pukne)
-fun ucitajProizvode(tekst: TextView) {
-    FirebaseFirestore.getInstance()
-        .collection("proizvod")
-        .get()
-        .addOnSuccessListener { result ->
-            val sb = StringBuilder()
-            for (doc in result) {
-                sb.append("${doc.id} => ${doc.data}\n")
-            }
-            tekst.text = sb.toString()
-        }
-        .addOnFailureListener { e ->
-            Log.e("FIRESTORE", "Greska", e)
-        }
-}
 
 object FirebaseDatabaseHelper {
 
@@ -110,13 +91,8 @@ object FirebaseDatabaseHelper {
             .addOnSuccessListener { result ->
                 val list = result.documents.mapNotNull { doc ->
                     val p = doc.toObject(FirestoreProduct::class.java) ?: return@mapNotNull null
-                    LocalProductItem(
-                        barcode = p.barcode.ifBlank { doc.id },
-                        name = p.name,
-                        brand = p.brand,
-                        category = p.category,
-                        isDomestic = doc.getBoolean("isDomestic") ?: p.isDomestic
-                    )
+                    // Ako polje barcode nije popunjeno, bar-kod je ID dokumenta
+                    p.copy(barcode = p.barcode.ifBlank { doc.id }).toLocalItem()
                 }
                 onResult(list)
             }

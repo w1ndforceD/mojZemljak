@@ -141,7 +141,7 @@
                 android:id="@+id/tvDomesticScore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0% (0/0)"
+                android:text="0%"
                 android:textColor="#10B981"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -339,15 +339,5 @@
             android:textColor="#E2E8F0"
             android:textSize="14sp" />
     </LinearLayout>
-
-    <Button
-        android:id="@+id/buttonScan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Next"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

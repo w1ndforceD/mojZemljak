@@ -1,11 +1,11 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MojZemljak" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
+<resources>
+    <!-- Aplikacija je uvek tamna (#0F172A pozadina), pa koristi jednu tamnu temu
+         nezavisno od režima telefona — nema više posebne values-night varijante.
+         Razmak za status/navigacionu traku postavlja applySystemBarInsets()
+         (EdgeToEdgeHelper.kt), zato ovde NEMA android:fitsSystemWindows. -->
+    <style name="Base.Theme.MojZemljak" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:statusBarColor">#0F172A</item>
         <item name="android:navigationBarColor">#0F172A</item>
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
     <style name="Theme.MojZemljak" parent="Base.Theme.MojZemljak" />
