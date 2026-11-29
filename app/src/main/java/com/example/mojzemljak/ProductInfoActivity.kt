@@ -43,8 +43,9 @@ class ProductInfoActivity : AppCompatActivity() {
                     brand = product.brand,
                     category = product.category,
                     isDomestic = product.isDomestic,
-                    ownerCompany = product.ownerCompany,
-                    ownerCountry = product.ownerCountry,
+                    manufacturer = product.manufacturer.ifBlank { "Nepoznat proizvođač" },
+                    // U bazi polje ownerCompany sadrži DRŽAVU vlasništva kapitala
+                    ownerCountry = product.ownerCompany.ifBlank { "nepoznato" },
                     originCountry = product.originCountry,
                     description = product.description,
                     goodSubstances = product.goodSubstances,
@@ -52,6 +53,7 @@ class ProductInfoActivity : AppCompatActivity() {
                     saveToHistory = true
                 )
                 displayAlternatives(alternatives)
+                bindSimilarProductsButton(product.isDomestic, product.category, product.barcode)
             },
             onNotFound = {
                 if (isFinishing || isDestroyed) return@getProductByBarcode
@@ -75,7 +77,7 @@ class ProductInfoActivity : AppCompatActivity() {
             brand = "Nije u bazi",
             category = "Nepoznato",
             isDomestic = isSerbianPrefix,
-            ownerCompany = "Nema podataka u bazi",
+            manufacturer = "Nema podataka u bazi",
             ownerCountry = if (isSerbianPrefix) "Srbija (prefiks 860)" else "Inostranstvo",
             originCountry = if (isSerbianPrefix) "Srbija" else "Uvoz",
             description = "Proizvod još uvek nije u bazi. Klikni na 'Prijavi grešku' ispod da ga predložiš!",
@@ -86,6 +88,25 @@ class ProductInfoActivity : AppCompatActivity() {
             saveToHistory = false
         )
         displayAlternatives(emptyList())
+        // Nepoznat proizvod nema pravu kategoriju, pa nema po čemu da traži slične
+        findViewById<MaterialButton>(R.id.btnShowSimilarProducts).visibility = View.GONE
+    }
+
+    // Dugme "Prikaži slične srpske proizvode" vidljivo je samo za proizvode u stranom vlasništvu
+    private fun bindSimilarProductsButton(isDomestic: Boolean, category: String, barcode: String) {
+        val btnSimilar = findViewById<MaterialButton>(R.id.btnShowSimilarProducts)
+        if (isDomestic || category.isBlank()) {
+            btnSimilar.visibility = View.GONE
+            return
+        }
+        btnSimilar.visibility = View.VISIBLE
+        btnSimilar.setOnClickListener {
+            val intent = Intent(this, SimilarProductsActivity::class.java).apply {
+                putExtra(SimilarProductsActivity.EXTRA_CATEGORY, category)
+                putExtra(SimilarProductsActivity.EXTRA_EXCLUDE_BARCODE, barcode)
+            }
+            startActivity(intent)
+        }
     }
 
     fun displayProduct(
@@ -94,7 +115,7 @@ class ProductInfoActivity : AppCompatActivity() {
         brand: String,
         category: String,
         isDomestic: Boolean,
-        ownerCompany: String,
+        manufacturer: String,
         ownerCountry: String,
         originCountry: String,
         description: String,
@@ -126,7 +147,7 @@ class ProductInfoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvBrandAndCategory).text = "$brand • $category"
         findViewById<TextView>(R.id.tvBarcodeValue).text = "Bar-kod: $barcode"
 
-        findViewById<TextView>(R.id.tvOwnerCompany).text = ownerCompany
+        findViewById<TextView>(R.id.tvOwnerCompany).text = manufacturer
         findViewById<TextView>(R.id.tvOwnerCountry).text = "Država: $ownerCountry"
         findViewById<TextView>(R.id.tvOriginCountry).text = originCountry
         findViewById<TextView>(R.id.tvProductDescription).text = description

@@ -142,6 +142,22 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- 1a. DUGME ZA SLIČNE DOMAĆE PROIZVODE (vidljivo samo kad je isDomestic == false) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShowSimilarProducts"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="14dp"
+                android:text="Prikaži slične srpske proizvode"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:backgroundTint="#10B981"
+                app:cornerRadius="14dp"
+                tools:visibility="visible" />
+
             <!-- 2. RAZDVOJENO: STVARNI VLASNIK (I DRŽAVA KAPITALA) VS. ZEMLJA PROIZVODNJE -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

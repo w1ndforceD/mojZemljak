@@ -150,13 +150,15 @@ classDiagram
 | `name` | `String` | Naziv proizvoda |
 | `brand` | `String` | Brend proizvoda |
 | `category` | `String` | Kategorija (za povezivanje domaćih alternativa) |
-| `originCountry` | `String` | Zemlja proizvodnje |
+| `originCountry` | `String` | Zemlja porekla sirovine / proizvoda |
 | `isDomestic` | `Boolean` | `true` ako je vlasnik kapitala domaći |
-| `ownerCompany` | `String` | Kompanija koja je stvarni vlasnik brenda |
-| `ownerCountry` | `String` | Država vlasnika kapitala |
+| `manufacturer` | `String` | Naziv proizvođača / kompanije |
+| `ownerCompany` | `String` | Država vlasništva kapitala (npr. "Velika Britanija") |
+| `producedInSerbia` | `Boolean` | Da li se proizvodi u Srbiji |
 | `description` | `String` | Kratak opis proizvoda |
 | `goodSubstances` | `Array<String>` | Dobre supstance / nutritivne napomene |
 | `badSubstances` | `Array<String>` | Loše supstance i aditivi |
+| `alternativeBarcodes` | `Array<String>` | Bar-kodovi preporučenih alternativa (trenutno se ne koristi u aplikaciji) |
 
 > Domaće alternative se ne čuvaju po proizvodu, već se traže upitom: isti `category` i `isDomestic == true` (najviše 5).
 
