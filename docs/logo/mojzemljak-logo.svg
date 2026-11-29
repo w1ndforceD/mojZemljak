@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 400 120">
+  <defs>
+    <linearGradient id="pin" x1="54" y1="34" x2="54" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.45" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#065F46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="54" cy="54" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="120" rx="28" fill="#0F172A"/>
+  <rect width="400" height="120" rx="28" fill="url(#glow)"/>
+  <g transform="translate(6,4)">
+    <path fill="#34D399" d="M53,36C53,30.5 49.5,27 44,27C44,32 47.5,35.5 53,36Z"/>
+    <path fill="#34D399" d="M55,36C55,28 60,23 67.5,22C67.5,30 62.5,35 55,36Z"/>
+    <path d="M56,35L64.5,26" stroke="#10B981" stroke-width="1.2" stroke-linecap="round"/>
+    <path fill="url(#pin)" d="M54,83C47,75 37,64 37,51A17,17 0,0 1,71 51C71,64 61,75 54,83Z"/>
+    <path fill="#0F172A" d="M45,43h2v16h-2zM48.2,43h1v16h-1zM50.4,43h2.6v16h-2.6zM54.2,43h1v16h-1zM56.4,43h2v16h-2zM59.6,43h1v16h-1zM61.8,43h1.2v16h-1.2z"/>
+  </g>
+  <text x="104" y="66" font-family="Roboto, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8">
+    <tspan fill="#FFFFFF">moj</tspan><tspan fill="#10B981">Zemljak</tspan>
+  </text>
+  <text x="106" y="88" font-family="Roboto, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#94A3B8">Saznaj ko zaista stoji iza brenda</text>
+</svg>
