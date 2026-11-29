@@ -134,8 +134,8 @@ classDiagram
     HistoryView --> LocalStorageManager : Čita istoriju
     FavoritesView --> LocalStorageManager : Čita omiljene
 
-    FirebaseRepository ..> Product : Firestore (products)
-    FirebaseRepository ..> Report : Firestore (reports)
+    FirebaseRepository ..> Product : Firestore (proizvod)
+    FirebaseRepository ..> Report : Firestore (prijave)
     LocalStorageManager ..> LocalProductItem : SharedPreferences
 ```
 
@@ -143,11 +143,28 @@ classDiagram
 
 ## 🗄️ Struktura baze podataka (Cloud Firestore)
 
-### Kolekcija `products` (ID dokumenta = `barcode`)
+### Kolekcija `proizvod` (proizvod se traži po polju `barcode`, a ako ga nema — po ID-ju dokumenta)
 | Polje | Tip | Opis |
 | :--- | :--- | :--- |
 | `barcode` | `String` | EAN-13 / EAN-8 bar-kod proizvoda |
 | `name` | `String` | Naziv proizvoda |
 | `brand` | `String` | Brend proizvoda |
 | `category` | `String` | Kategorija (za povezivanje domaćih alternativa) |
-| `originCountry` | `String` | Zemlja proizvodnje
+| `originCountry` | `String` | Zemlja proizvodnje |
+| `isDomestic` | `Boolean` | `true` ako je vlasnik kapitala domaći |
+| `ownerCompany` | `String` | Kompanija koja je stvarni vlasnik brenda |
+| `ownerCountry` | `String` | Država vlasnika kapitala |
+| `description` | `String` | Kratak opis proizvoda |
+| `goodSubstances` | `Array<String>` | Dobre supstance / nutritivne napomene |
+| `badSubstances` | `Array<String>` | Loše supstance i aditivi |
+
+> Domaće alternative se ne čuvaju po proizvodu, već se traže upitom: isti `category` i `isDomestic == true` (najviše 5).
+
+### Kolekcija `prijave` (ID dokumenta se generiše automatski)
+| Polje | Tip | Opis |
+| :--- | :--- | :--- |
+| `barcode` | `String` | Bar-kod na koji se prijava odnosi |
+| `productName` | `String` | Naziv proizvoda |
+| `reportType` | `String` | `MISSING_PRODUCT` ili `WRONG_INFO` |
+| `comment` | `String` | Komentar korisnika |
+| `timestamp` | `Number` | Vreme slanja (ms od epohe) |

@@ -4,19 +4,24 @@ import android.util.Log
 import android.widget.TextView
 import com.example.mojzemljak.LocalProductItem
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.PropertyName
 
+// Polja su "var" da bi Firestore mogao da ih postavi pri toObject().
+// Kotlin getter za "isDomestic" se zove isDomestic(), pa bi ga Firestore bez
+// @PropertyName mapirao na polje "domestic" i vrednost bi uvek bila false.
 data class FirestoreProduct(
-    val barcode: String = "",
-    val name: String = "",
-    val brand: String = "",
-    val category: String = "",
-    val isDomestic: Boolean = false,
-    val ownerCompany: String = "",
-    val ownerCountry: String = "",
-    val originCountry: String = "",
-    val description: String = "",
-    val goodSubstances: List<String> = emptyList(),
-    val badSubstances: List<String> = emptyList()
+    var barcode: String = "",
+    var name: String = "",
+    var brand: String = "",
+    var category: String = "",
+    @get:PropertyName("isDomestic") @set:PropertyName("isDomestic")
+    var isDomestic: Boolean = false,
+    var ownerCompany: String = "",
+    var ownerCountry: String = "",
+    var originCountry: String = "",
+    var description: String = "",
+    var goodSubstances: List<String> = emptyList(),
+    var badSubstances: List<String> = emptyList()
 )
 
 // Kolegina originalna test funkcija (ostavljamo je da mu ništa ne pukne)

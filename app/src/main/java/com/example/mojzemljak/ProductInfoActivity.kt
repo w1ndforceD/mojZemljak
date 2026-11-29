@@ -35,6 +35,8 @@ class ProductInfoActivity : AppCompatActivity() {
         FirebaseDatabaseHelper.getProductByBarcode(
             barcode = currentBarcode,
             onFound = { product, alternatives ->
+                // Firestore callback može stići nakon što je korisnik već izašao sa ekrana
+                if (isFinishing || isDestroyed) return@getProductByBarcode
                 displayProduct(
                     barcode = product.barcode,
                     name = product.name,
@@ -46,14 +48,17 @@ class ProductInfoActivity : AppCompatActivity() {
                     originCountry = product.originCountry,
                     description = product.description,
                     goodSubstances = product.goodSubstances,
-                    badSubstances = product.badSubstances
+                    badSubstances = product.badSubstances,
+                    saveToHistory = true
                 )
                 displayAlternatives(alternatives)
             },
             onNotFound = {
+                if (isFinishing || isDestroyed) return@getProductByBarcode
                 showNotFoundState(currentBarcode)
             },
             onError = { e ->
+                if (isFinishing || isDestroyed) return@getProductByBarcode
                 Toast.makeText(this, "Greška pri učitavanju iz baze: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                 showNotFoundState(currentBarcode)
             }
@@ -75,7 +80,10 @@ class ProductInfoActivity : AppCompatActivity() {
             originCountry = if (isSerbianPrefix) "Srbija" else "Uvoz",
             description = "Proizvod još uvek nije u bazi. Klikni na 'Prijavi grešku' ispod da ga predložiš!",
             goodSubstances = emptyList(),
-            badSubstances = emptyList()
+            badSubstances = emptyList(),
+            // Nepoznat proizvod (ili greška mreže) ne ide u istoriju, da ne bi
+            // kvario procenat domaćih na početnom ekranu pogađanjem po prefiksu
+            saveToHistory = false
         )
         displayAlternatives(emptyList())
     }
@@ -91,7 +99,8 @@ class ProductInfoActivity : AppCompatActivity() {
         originCountry: String,
         description: String,
         goodSubstances: List<String>,
-        badSubstances: List<String>
+        badSubstances: List<String>,
+        saveToHistory: Boolean
     ) {
         currentBarcode = barcode
         currentName = name
@@ -126,7 +135,7 @@ class ProductInfoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvBadCountBadge).text = "⚠ Loše supstance: ${badSubstances.size}"
 
         val localItem = LocalProductItem(barcode, name, brand, category, isDomestic)
-        storageManager.addToHistory(localItem)
+        if (saveToHistory) storageManager.addToHistory(localItem)
         bindFavoriteButton(localItem)
     }
 
