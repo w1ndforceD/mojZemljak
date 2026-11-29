@@ -17,6 +17,9 @@
         android:theme="@style/Theme.MojZemljak">
 
         <activity
+            android:name=".SimilarProductsActivity"
+            android:exported="false" />
+        <activity
             android:name=".AboutUsActivity"
             android:exported="false" />
         <activity

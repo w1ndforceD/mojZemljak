@@ -2,6 +2,7 @@ package com.example.mojzemljak
 
 import android.content.Context
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 
 class LocalStorageManager(context: Context) {
@@ -76,16 +77,23 @@ class LocalStorageManager(context: Context) {
     private fun loadList(key: String): List<LocalProductItem> {
         val raw = prefs.getString(key, null) ?: return emptyList()
         val result = mutableListOf<LocalProductItem>()
-        val jsonArray = JSONArray(raw)
+        // Oštećen ili zastareo JSON ne sme da sruši aplikaciju — samo vrati praznu listu
+        val jsonArray = try {
+            JSONArray(raw)
+        } catch (e: JSONException) {
+            return emptyList()
+        }
         for (i in 0 until jsonArray.length()) {
-            val obj = jsonArray.getJSONObject(i)
+            val obj = jsonArray.optJSONObject(i) ?: continue
+            val barcode = obj.optString("barcode")
+            if (barcode.isBlank()) continue
             result.add(
                 LocalProductItem(
-                    barcode = obj.getString("barcode"),
-                    name = obj.getString("name"),
-                    brand = obj.getString("brand"),
-                    category = obj.getString("category"),
-                    isDomestic = obj.getBoolean("isDomestic")
+                    barcode = barcode,
+                    name = obj.optString("name"),
+                    brand = obj.optString("brand"),
+                    category = obj.optString("category"),
+                    isDomestic = obj.optBoolean("isDomestic", false)
                 )
             )
         }

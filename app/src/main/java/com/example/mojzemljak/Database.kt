@@ -4,19 +4,38 @@ import android.util.Log
 import android.widget.TextView
 import com.example.mojzemljak.LocalProductItem
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.PropertyName
 
+// Model 1:1 sa dokumentom u kolekciji "proizvod".
+// Polja su "var" da bi Firestore mogao da ih postavi pri toObject().
+// Kotlin getter za "isDomestic" se zove isDomestic(), pa bi ga Firestore bez
+// @PropertyName mapirao na polje "domestic" i vrednost bi uvek bila false.
+// "producedInSerbia" nema prefiks "is" (getter je getProducedInSerbia()), pa se
+// mapira ispravno i bez anotacije — anotacija je tu samo radi eksplicitnosti.
 data class FirestoreProduct(
-    val barcode: String = "",
-    val name: String = "",
-    val brand: String = "",
-    val category: String = "",
-    val isDomestic: Boolean = false,
-    val ownerCompany: String = "",
-    val ownerCountry: String = "",
-    val originCountry: String = "",
-    val description: String = "",
-    val goodSubstances: List<String> = emptyList(),
-    val badSubstances: List<String> = emptyList()
+    var barcode: String = "",
+    var name: String = "",
+    var brand: String = "",
+    var category: String = "",
+    var description: String = "",
+    var manufacturer: String = "",   // naziv proizvođača / kompanije
+    var ownerCompany: String = "",   // država vlasništva kapitala (npr. "Velika Britanija")
+    var originCountry: String = "",  // zemlja porekla sirovine / proizvoda
+    @get:PropertyName("isDomestic") @set:PropertyName("isDomestic")
+    var isDomestic: Boolean = false,
+    @get:PropertyName("producedInSerbia") @set:PropertyName("producedInSerbia")
+    var producedInSerbia: Boolean = false,
+    var goodSubstances: List<String> = emptyList(),
+    var badSubstances: List<String> = emptyList(),
+    var alternativeBarcodes: List<String> = emptyList()
+)
+
+fun FirestoreProduct.toLocalItem() = LocalProductItem(
+    barcode = barcode,
+    name = name,
+    brand = brand,
+    category = category,
+    isDomestic = isDomestic
 )
 
 // Kolegina originalna test funkcija (ostavljamo je da mu ništa ne pukne)
@@ -81,40 +100,58 @@ object FirebaseDatabaseHelper {
             .addOnFailureListener { onError(it) }
     }
 
-    // Učitava domaće alternative iz iste kategorije
+    // Svi domaći proizvodi iz date kategorije (category == category && isDomestic == true),
+    // bez proizvoda čiji je bar-kod excludeBarcode. Koristi ga SimilarProductsActivity.
+    fun getDomesticProductsByCategory(
+        category: String,
+        excludeBarcode: String,
+        onResult: (List<FirestoreProduct>) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        queryDomesticByCategory(category, excludeBarcode, limit = null, onResult, onError)
+    }
+
+    // Kratka lista (do 5) domaćih alternativa za sekciju na ekranu proizvoda
     private fun loadDomesticAlternatives(
         category: String,
         excludeBarcode: String,
         onResult: (List<LocalProductItem>) -> Unit
+    ) {
+        queryDomesticByCategory(
+            category, excludeBarcode, limit = 6,
+            onResult = { list -> onResult(list.take(5).map { it.toLocalItem() }) },
+            onError = { onResult(emptyList()) }
+        )
+    }
+
+    private fun queryDomesticByCategory(
+        category: String,
+        excludeBarcode: String,
+        limit: Long?,
+        onResult: (List<FirestoreProduct>) -> Unit,
+        onError: (Exception) -> Unit
     ) {
         if (category.isBlank()) {
             onResult(emptyList())
             return
         }
 
-        db.collection("proizvod")
+        var query = db.collection("proizvod")
             .whereEqualTo("category", category)
             .whereEqualTo("isDomestic", true)
-            .limit(5)
-            .get()
+        if (limit != null) query = query.limit(limit)
+
+        query.get()
             .addOnSuccessListener { result ->
                 val list = result.documents.mapNotNull { doc ->
                     val p = doc.toObject(FirestoreProduct::class.java) ?: return@mapNotNull null
+                    // Ako polje barcode nije popunjeno, bar-kod je ID dokumenta
                     val code = p.barcode.ifBlank { doc.id }
-                    if (code == excludeBarcode) return@mapNotNull null
-                    LocalProductItem(
-                        barcode = code,
-                        name = p.name,
-                        brand = p.brand,
-                        category = p.category,
-                        isDomestic = true
-                    )
+                    if (code == excludeBarcode) null else p.copy(barcode = code)
                 }
                 onResult(list)
             }
-            .addOnFailureListener {
-                onResult(emptyList())
-            }
+            .addOnFailureListener { onError(it) }
     }
 
     // Šalje prijavu korisnika u kolekciju "prijave"
