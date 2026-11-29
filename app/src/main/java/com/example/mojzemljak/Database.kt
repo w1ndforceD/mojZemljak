@@ -173,5 +173,7 @@ object FirebaseDatabaseHelper {
             .add(reportData)
             .addOnSuccessListener { onSuccess() }
             .addOnFailureListener { onError(it) }
+
+
     }
 }
