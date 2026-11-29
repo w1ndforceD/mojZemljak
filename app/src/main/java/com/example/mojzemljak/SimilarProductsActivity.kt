@@ -90,5 +90,8 @@ class SimilarProductsActivity : AppCompatActivity() {
         pbLoading.visibility = View.GONE
         tvEmpty.visibility = View.VISIBLE
         rvSimilar.visibility = View.GONE
+
+
+
     }
 }
