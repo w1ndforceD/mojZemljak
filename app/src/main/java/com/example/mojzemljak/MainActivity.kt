@@ -38,11 +38,16 @@ class MainActivity : AppCompatActivity() {
 
         val btnHowToUse = findViewById<MaterialButton>(R.id.btnHowToUse)
         val btnAboutUs = findViewById<MaterialButton>(R.id.btnAboutUs)
+        val btnSearch = findViewById<MaterialButton>(R.id.btnSearch)
         val btnOpenScanner = findViewById<MaterialButton>(R.id.btnOpenScanner)
         val btnSearchBarcode = findViewById<MaterialButton>(R.id.btnSearchBarcode)
         val btnNavHistory = findViewById<MaterialButton>(R.id.btnNavHistory)
         val btnNavFavorites = findViewById<MaterialButton>(R.id.btnNavFavorites)
         val btnNavReport = findViewById<MaterialButton>(R.id.btnNavReport)
+
+        btnSearch.setOnClickListener {
+            startActivity(Intent(this, SearchActivity::class.java))
+        }
 
         // Gornja dugmad
         btnHowToUse.setOnClickListener {

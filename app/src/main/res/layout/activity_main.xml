@@ -46,6 +46,27 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
+        <!-- Dugme Pretraga (SearchActivity) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSearch"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Pretraga proizvoda"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            app:backgroundTint="#1E293B"
+            app:cornerRadius="12dp"
+            app:icon="@android:drawable/ic_menu_search"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="22dp"
+            app:iconTint="#FFFFFF" />
+
         <!-- Dugme Uputstvo (HowToUseActivity) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHowToUse"
