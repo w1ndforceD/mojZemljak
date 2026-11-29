@@ -13,9 +13,9 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mojzemljak.database.FirebaseDatabaseHelper
 import com.google.android.material.button.MaterialButton
 import java.text.Normalizer
+import java.util.concurrent.Executors
 
 class SearchActivity : AppCompatActivity() {
 
@@ -36,6 +36,9 @@ class SearchActivity : AppCompatActivity() {
     // filtriramo već suženu listu umesto cele baze
     private var lastQuery: String? = null
     private var lastResults: List<SearchEntry> = emptyList()
+
+    // Priprema (normalizacija) hiljada proizvoda radi se van glavne niti
+    private val worker = Executors.newSingleThreadExecutor()
 
     // Debounce: pretraga kreće tek kad korisnik zastane sa kucanjem
     private val handler = Handler(Looper.getMainLooper())
@@ -77,32 +80,48 @@ class SearchActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         handler.removeCallbacks(searchRunnable)
+        worker.shutdownNow()
         super.onDestroy()
     }
 
+    // Lista stiže iz lokalnog indeksa (memorija / fajl) skoro odmah; sa servera se čeka samo
+    // pri prvom pokretanju aplikacije. onData može stići i drugi put, posle pozadinskog osvežavanja.
     private fun loadProducts() {
         progress.visibility = View.VISIBLE
         tvEmpty.visibility = View.GONE
 
-        FirebaseDatabaseHelper.getAllProducts(
-            onResult = { list ->
-                allEntries = list
-                    .sortedBy { it.name.lowercase() }
-                    .map { SearchEntry(it, normalize("${it.name} ${it.brand} ${it.category} ${it.barcode}")) }
-                isLoaded = true
-                lastQuery = null
-                progress.visibility = View.GONE
-                applyFilter(etSearch.text.toString())
-            },
+        SearchIndexRepository.load(
+            context = this,
+            onData = { list -> prepareEntries(list) },
             onError = {
+                if (isFinishing || isDestroyed) return@load
                 progress.visibility = View.GONE
                 showEmpty("Greška pri učitavanju proizvoda. Proveri internet konekciju.")
             }
         )
     }
 
+    private fun prepareEntries(list: List<LocalProductItem>) {
+        if (isFinishing || isDestroyed) return
+        val isRefresh = isLoaded
+        worker.execute {
+            val entries = list
+                .sortedBy { it.name.lowercase() }
+                .map { SearchEntry(it, normalize("${it.name} ${it.brand} ${it.category} ${it.barcode}")) }
+            handler.post {
+                if (isFinishing || isDestroyed) return@post
+                allEntries = entries
+                isLoaded = true
+                lastQuery = null
+                progress.visibility = View.GONE
+                // Kod pozadinskog osvežavanja ne vraćaj korisnika na vrh liste
+                applyFilter(etSearch.text.toString(), scrollToTop = !isRefresh)
+            }
+        }
+    }
+
     // Firestore ne podržava pretragu po delu teksta, pa filtriramo lokalno
-    private fun applyFilter(rawQuery: String) {
+    private fun applyFilter(rawQuery: String, scrollToTop: Boolean = true) {
         if (!isLoaded) return
 
         val query = normalize(rawQuery.trim())
@@ -130,7 +149,7 @@ class SearchActivity : AppCompatActivity() {
         } else {
             tvEmpty.visibility = View.GONE
             rvResults.visibility = View.VISIBLE
-            rvResults.scrollToPosition(0)
+            if (scrollToTop) rvResults.scrollToPosition(0)
         }
     }
 

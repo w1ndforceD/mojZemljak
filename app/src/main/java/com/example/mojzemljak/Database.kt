@@ -1,8 +1,11 @@
 package com.example.mojzemljak.database
 
+import android.os.Handler
+import android.os.Looper
 import com.example.mojzemljak.LocalProductItem
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.PropertyName
+import java.util.concurrent.Executors
 
 // Model 1:1 sa dokumentom u kolekciji "proizvod".
 // Polja su "var" da bi Firestore mogao da ih postavi pri toObject().
@@ -39,6 +42,8 @@ fun FirestoreProduct.toLocalItem() = LocalProductItem(
 object FirebaseDatabaseHelper {
 
     private val db = FirebaseFirestore.getInstance()
+    private val background = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     // Traži proizvod po polju "barcode" (ili po ID-ju dokumenta u kolekciji "proizvod")
     fun getProductByBarcode(
@@ -81,20 +86,32 @@ object FirebaseDatabaseHelper {
             .addOnFailureListener { onError(it) }
     }
 
-    // Učitava sve proizvode iz kolekcije "proizvod" (za pretragu na SearchActivity)
+    // Učitava sve proizvode iz kolekcije "proizvod" (za lokalni indeks pretrage, SearchIndexRepository).
+    // Hiljade dokumenata se obrađuju na pozadinskoj niti, i čitaju se samo polja potrebna za
+    // pretragu (bez toObject() refleksije nad celim dokumentom), pa se ekran ne zamrzava.
+    // Callback-ovi stižu na glavnoj niti.
     fun getAllProducts(
         onResult: (List<LocalProductItem>) -> Unit,
         onError: (Exception) -> Unit
     ) {
         db.collection("proizvod")
             .get()
-            .addOnSuccessListener { result ->
+            .addOnSuccessListener(background) { result ->
                 val list = result.documents.mapNotNull { doc ->
-                    val p = doc.toObject(FirestoreProduct::class.java) ?: return@mapNotNull null
-                    // Ako polje barcode nije popunjeno, bar-kod je ID dokumenta
-                    p.copy(barcode = p.barcode.ifBlank { doc.id }).toLocalItem()
+                    try {
+                        LocalProductItem(
+                            // Ako polje barcode nije popunjeno, bar-kod je ID dokumenta
+                            barcode = doc.get("barcode")?.toString().orEmpty().ifBlank { doc.id },
+                            name = doc.get("name")?.toString().orEmpty(),
+                            brand = doc.get("brand")?.toString().orEmpty(),
+                            category = doc.get("category")?.toString().orEmpty(),
+                            isDomestic = doc.get("isDomestic") as? Boolean ?: false
+                        )
+                    } catch (e: Exception) {
+                        null // Jedan neispravan dokument ne sme da obori celu pretragu
+                    }
                 }
-                onResult(list)
+                mainHandler.post { onResult(list) }
             }
             .addOnFailureListener { onError(it) }
     }
