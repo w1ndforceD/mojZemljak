@@ -1,43 +1,43 @@
 # 🇷🇸 mojZemljak
 
-**mojZemljak** je Android aplikacija razvijena u Kotlinu koja korisnicima omogućava da skeniranjem bar-koda ili pretragom baze u sekundi provere da li je proizvod u domaćem (srpskom) ili stranom vlasništvu, saznaju više o njegovom poreklu i sastavu i pronađu domaće alternative.
+![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?logo=firebase&logoColor=black)
+![ML Kit](https://img.shields.io/badge/ML%20Kit-Barcode%20Scanning-4285F4?logo=google&logoColor=white)
 
-> Verzija 1.0 • Novium Hackathon 2026
-
----
-
-## ✨ Glavne funkcionalnosti
-
-- **📷 Skeniranje bar-koda (CameraX + ML Kit):** očitavanje `EAN-13` i `EAN-8` kodova u realnom vremenu, direktno na uređaju, uz blic i haptički odziv (vibraciju) pri uspešnom skeniranju.
-- **🔍 Pretraga proizvoda:** pretraga cele baze po nazivu, brendu, kategoriji ili bar-kodu. Radi i bez dijakritika (`cokolada` → `čokolada`), sa više reči odjednom, a rezultati se osvežavaju tek kad korisnik zastane sa kucanjem (*debounce*).
-- **⌨️ Ručni unos bar-koda:** direktna provera unošenjem bar-koda (8–13 cifara) sa početnog ekrana.
-- **🏭 Vlasništvo i poreklo:** jasan zeleni (domaće) ili crveni (strano) prikaz vlasništva, uz stvarnog vlasnika (`manufacturer`), državu kapitala (`ownerCompany`) i zemlju porekla (`originCountry`). Ako proizvod nije u bazi, primenjuje se heuristika prefiksa bar-koda (`860` → Srbija).
-- **🔄 Domaće alternative:** za proizvod u stranom vlasništvu prikazuje se dugme **„Prikaži slične srpske proizvode“** koje otvara listu svih domaćih proizvoda iz iste kategorije, a na samom ekranu proizvoda i kratka lista do 5 alternativa.
-- **🧪 Sastav i aditivi:** pregled dobrih (`goodSubstances`) i loših (`badSubstances`) supstanci, sa brojem jednih i drugih na ekranu proizvoda.
-- **📊 Istorija, omiljeni i statistika:** lokalno čuvanje do 50 poslednjih proizvoda pronađenih u bazi, lista omiljenih i procenat domaćih proizvoda na početnom ekranu.
-- **📢 Prijava proizvoda / ispravke:** predlog novog proizvoda ili prijava netačnih podataka direktno u bazu.
+**mojZemljak** je Android aplikacija razvijena u Kotlinu koja korisnicima omogućava da skeniranjem bar-koda ili pretragom baze u sekundi provere da li je proizvod u domaćem (srpskom) ili stranom vlasništvu, saznaju više o njegovom poreklu i sastavu i pronađu domaće alternative *(projekat nastao u okviru Novium Hackathon-a 2026)*.
 
 ---
 
-## 🎨 Dizajn
+## Glavne funkcionalnosti
 
-- Uvek tamna tema u jednoj paleti boja: **Slate** (pozadine i tekst) i **Emerald** zelena za domaće i glavne akcije, crvena za strano vlasništvo i plava za državu kapitala.
-- Sve boje su centralizovane u `res/values/colors.xml`, a stilovi (kartice, dugmad, polja, tekst) u `res/values/themes.xml` (`Widget.MZ.*`, `MZ.Text.*`).
-- Moderne kartice bez senke sa tankim okvirom, gradijenti sa blagim sjajem, „pill“ bedževi, vektorske ikonice i plutajuća donja navigacija.
-- Skener sa zelenim uglovima nišana i providnim prelazima preko kamere.
-- Polja za unos dobijaju zeleni okvir u fokusu; opcije prijave izgledaju kao kartice koje pozelene kada su izabrane.
-- Prazne liste (istorija, omiljeni, pretraga, slični proizvodi) imaju ikonicu i poruku.
-- *Edge-to-Edge* prikaz preko celog ekrana na novijim verzijama Androida.
+- **Skeniranje bar-koda (CameraX + ML Kit):** Očitavanje `EAN-13` i `EAN-8` kodova u realnom vremenu direktno na uređaju, uz podršku za blic i haptički odziv pri uspešnom skeniranju.
+- **Pretraga baze:** Pretraga proizvoda po nazivu, brendu, kategoriji ili bar-kodu. Podržava unos bez dijakritika (`cokolada` → `čokolada`), višestruke ključne reči i *debounce* filtriranje prilikom kucanja.
+- **Ručni unos bar-koda:** Direktna provera unošenjem bar-koda (8–13 cifara) sa početnog ekrana.
+- **Vlasništvo i poreklo:** Jasan vizuelni prikaz domaćeg (zeleno) ili stranog (crveno) vlasništva, uz podatke o stvarnom vlasniku (`manufacturer`), državi kapitala (`ownerCompany`) i zemlji porekla (`originCountry`). Za proizvode koji nisu u bazi primenjuje se heuristika prefiksa bar-koda (`860` → Srbija).
+- **Domaće alternative:** Za proizvode u stranom vlasništvu prikazuje se kratka lista do 5 domaćih alternativa direktno na ekranu proizvoda, kao i opcija za pregled svih domaćih proizvoda iz iste kategorije.
+- **Sastav i aditivi:** Pregled korisnih (`goodSubstances`) i štetnih (`badSubstances`) sastojaka sa prikazom njihovog broja na ekranu detalja.
+- **Istorija, omiljeni i statistika:** Lokalno čuvanje do 50 poslednje skeniranih proizvoda iz baze, lista omiljenih artikala i obračun procenta domaćih proizvoda na početnom ekranu.
+- **Prijava proizvoda i ispravki:** Slanje predloga za dodavanje novog proizvoda ili prijavljivanje netačnih podataka direktno u bazu.
 
 ---
 
-## 🗺️ Arhitektura i tok kroz aplikaciju
+## Dizajn i korisnički interfejs
 
-Dijagram je Mermaid *flowchart* (dijagram toka ekrana i pristupa podacima). Pune strelice su navigacija između ekrana, a isprekidane pristup podacima.
+- **Tamna paleta boja:** Zasnovana na **Slate** nijansama za pozadinu i tipografiju, uz **Emerald** zelenu za domaće proizvode i primarne akcije, crvenu za strano vlasništvo i plavu za državu kapitala.
+- **Centralizovani resursi:** Sve boje su definisane u `res/values/colors.xml`, dok su stilovi kartica, dugmadi, polja i teksta organizovani u `res/values/themes.xml` (`Widget.MZ.*`, `MZ.Text.*`).
+- **Komponente i navigacija:** Kartice bez senke sa tankim okvirom, suptilni gradijenti, „pill“ bedževi, vektorske ikonice, plutajuća donja navigacija i prilagođeni ekran skenera sa nišanom.
+- **Interaktivna stanja i *Edge-to-Edge*:** Dinamički fokus okvira na poljima za unos, namenski ekrani za prazne liste (istorija, omiljeni, pretraga, slični proizvodi) i prikaz preko celog ekrana na novijim verzijama Androida.
+
+---
+
+## Arhitektura i tok kroz aplikaciju
+
+Dijagram prikazuje navigaciju između ekrana (pune linije) i tok podataka između lokalnog skladišta i Cloud Firestore baze (isprekidane linije).
 
 ```mermaid
 flowchart TD
-    subgraph UI["📱 Ekrani"]
+    subgraph UI["Ekrani"]
         Main["MainActivity<br/>Početni ekran i % domaćih"]
         Scanner["ScannerActivity<br/>CameraX + ML Kit"]
         Search["SearchActivity<br/>Pretraga baze"]
@@ -49,7 +49,7 @@ flowchart TD
         Static["HowToUseActivity / AboutUsActivity"]
     end
 
-    subgraph DATA["🗄️ Podaci"]
+    subgraph DATA["Podaci"]
         Helper["FirebaseDatabaseHelper<br/>(Database.kt)"]
         Local["LocalStorageManager<br/>SharedPreferences + JSON"]
         Proizvod[("Firestore: proizvod")]
@@ -87,41 +87,42 @@ flowchart TD
 
 ### Pravila prikaza na ekranu proizvoda
 
-- **Proizvod pronađen u bazi:** prikazuje se vlasništvo (`isDomestic`), stvarni vlasnik (`manufacturer`), država kapitala (`ownerCompany`), zemlja porekla (`originCountry`), opis i broj dobrih i loših supstanci. Proizvod se upisuje u istoriju.
-- **Dugme „Prikaži slične srpske proizvode“:** vidljivo samo kada je proizvod pronađen, `isDomestic == false` i ima popunjen `category`. Otvara `SimilarProductsActivity` sa kategorijom i bar-kodom (taj proizvod se izbacuje iz liste).
-- **Sekcija „Domaće alternative iz iste kategorije“:** do 5 domaćih proizvoda iz iste kategorije, direktno na ekranu proizvoda. Ako ih nema, sekcija je sakrivena.
-- **Proizvod nije u bazi (ili greška mreže):** primenjuje se heuristika prefiksa (`860` → Srbija), ali se proizvod **ne upisuje u istoriju** (da ne kvari procenat domaćih), a dugme za slične proizvode je sakriveno. Prijava tada automatski postaje „predlog novog proizvoda“.
+- **Proizvod pronađen u bazi:** Prikazuju se vlasništvo (`isDomestic`), stvarni vlasnik (`manufacturer`), država kapitala (`ownerCompany`), zemlja porekla (`originCountry`), opis i broj dobrih/loših supstanci. Proizvod se automatski upisuje u istoriju.
+- **Dugme „Prikaži slične srpske proizvode“:** Vidljivo isključivo kada je proizvod pronađen u bazi, ima `isDomestic == false` i definisanu kategoriju (`category`). Otvara `SimilarProductsActivity` sa svim domaćim proizvodima iz te kategorije (bez trenutno otvorenog artikla).
+- **Sekcija „Domaće alternative iz iste kategorije“:** Prikazuje do 5 domaćih proizvoda iz iste kategorije direktno na ekranu detalja (skrivena ako nema rezultata).
+- **Proizvod nije u bazi (ili greška mreže):** Primenjuje se heuristika prefiksa (`860` → Srbija). Artikal se **ne upisuje u istoriju** kako ne bi uticao na statistiku domaćih proizvoda, opcija za slične proizvode je skrivena, a ekran prijave se automatski prebacuje u režim predloga novog proizvoda.
 
 ---
 
-## 📂 Struktura projekta
+## Struktura projekta
 
 | Fajl / Komponenta | Uloga |
 | :--- | :--- |
-| `MainActivity.kt` | Početni ekran: pokretanje skenera, pretrage, ručni unos bar-koda, navigacija i procenat domaćih proizvoda iz istorije. |
-| `scanner/scannerActivity.kt` (`ScannerActivity`) & `BarcodeAnalyzer.kt` | Kamera (CameraX), analiza slike pomoću ML Kit-a (`EAN-13` / `EAN-8`), blic, haptički odziv i vraćanje bar-koda početnom ekranu. |
-| `SearchActivity.kt` | Učitava sve proizvode iz Firestore-a i filtrira ih lokalno (bez dijakritika, više reči, *debounce*). |
+| `MainActivity.kt` | Početni ekran: pokretanje skenera i pretrage, ručni unos bar-koda, navigacija i procenat domaćih proizvoda iz istorije. |
+| `scanner/scannerActivity.kt` & `BarcodeAnalyzer.kt` | Upravljanje kamerom (CameraX), detekcija `EAN-13` / `EAN-8` kodova putem ML Kit-a, kontrola blica i haptički odziv. |
+| `SearchActivity.kt` | Učitavanje proizvoda iz Firestore-a i lokalno filtriranje (bez dijakritika, više reči, *debounce*). |
 | `ProductInfoActivity.kt` | Glavni ekran rezultata: vlasništvo, poreklo, opis, sastav, domaće alternative, omiljeni i upis u istoriju. |
-| `SimilarProductsActivity.kt` | Svi domaći proizvodi (`isDomestic == true`) iz iste kategorije kada je proizvod strani. |
-| `MorePInfoActivity.kt` | Liste dobrih (`goodSubstances`) i loših (`badSubstances`) supstanci. |
-| `HistoryActivity.kt` & `FavoritesActivity.kt` | Pregled lokalno sačuvane istorije (uz brisanje) i omiljenih proizvoda. |
+| `SimilarProductsActivity.kt` | Lista svih domaćih proizvoda (`isDomestic == true`) iz iste kategorije kada je skenirani proizvod strani. |
+| `MorePInfoActivity.kt` | Detaljan prikaz dobrih (`goodSubstances`) i loših (`badSubstances`) supstanci. |
+| `HistoryActivity.kt` & `FavoritesActivity.kt` | Pregled i upravljanje lokalno sačuvanom istorijom i listom omiljenih proizvoda. |
 | `ReportActivity.kt` | Forma za predlog novog proizvoda ili prijavu netačnih podataka u kolekciju `prijave`. |
-| `HowToUseActivity.kt` & `AboutUsActivity.kt` | Uputstvo za korišćenje i informacije o aplikaciji i timu. |
-| `Database.kt` (paket `database`) | `FirebaseDatabaseHelper` i model `FirestoreProduct`: upit po bar-kodu, svi proizvodi, domaći po kategoriji, slanje prijava. |
-| `LocalStorageManager.kt` & `LocalProductItem.kt` | Istorija (maks. 50 stavki), omiljeni i procenat domaćih, preko `SharedPreferences` i JSON-a. |
-| `ProductAdapter.kt` | `RecyclerView` adapter za sve liste proizvoda (zeleni / crveni status). |
-| `EdgeToEdgeHelper.kt` | Boje sistemskih traka i razmaci za *Edge-to-Edge* prikaz. |
-| `res/values/colors.xml` & `themes.xml` | Paleta boja, tema i stilovi komponenti. |
-| `res/layout/`, `res/drawable/` | XML izgled ekrana, vektorske ikonice, gradijenti i pozadine. |
+| `HowToUseActivity.kt` & `AboutUsActivity.kt` | Uputstvo za korišćenje i informacije o aplikaciji i autorima. |
+| `Database.kt` (`database`) | `FirebaseDatabaseHelper` i model `FirestoreProduct`: upiti po bar-kodu, kategoriji i slanje prijava. |
+| `LocalStorageManager.kt` & `LocalProductItem.kt` | Lokalno skladištenje istorije (maks. 50 stavki), omiljenih i statistike preko `SharedPreferences` i JSON-a. |
+| `ProductAdapter.kt` | `RecyclerView` adapter za prikaz lista proizvoda sa indikatorima domaćeg/stranog statusa. |
+| `EdgeToEdgeHelper.kt` | Podešavanje sistemskih traka i margina za *Edge-to-Edge* prikaz. |
+| `res/values/colors.xml` & `themes.xml` | Definicija palete boja, teme i stilova UI komponenti. |
+| `res/layout/`, `res/drawable/` | XML definicije ekrana, vektorske ikonice, gradijenti i pozadine. |
 
 ---
 
-## 🔥 Struktura Firebase Firestore baze
+## Struktura Firebase Firestore baze
 
 Aplikacija koristi **Cloud Firestore** sa dve kolekcije.
 
 ### 1. Kolekcija `proizvod`
-Svaki dokument je jedan proizvod. Proizvod se traži po polju `barcode`, a ako takav dokument ne postoji, po ID-ju dokumenta (zato je ID najčešće sam bar-kod).
+
+Svaki dokument predstavlja jedan proizvod. Pretraga se vrši po polju `barcode`, a kao *fallback* po ID-ju dokumenta (koji je najčešće sam bar-kod).
 
 | Polje | Tip | Opis |
 | :--- | :--- | :--- |
@@ -129,21 +130,22 @@ Svaki dokument je jedan proizvod. Proizvod se traži po polju `barcode`, a ako t
 | `name` | `String` | Pun naziv proizvoda |
 | `brand` | `String` | Naziv brenda |
 | `category` | `String` | Kategorija proizvoda (npr. `"čaj"`, `"sokovi"`, `"slatkiši"`) |
-| `description` | `String` | Kratak opis proizvoda i pozadine brenda |
-| `manufacturer` | `String` | Stvarni vlasnik / kompanija |
+| `description` | `String` | Kratak opis proizvoda i vlasničke pozadine brenda |
+| `manufacturer` | `String` | Stvarni vlasnik / matična kompanija |
 | `ownerCompany` | `String` | Država vlasništva kapitala (npr. `"Srbija"`, `"Velika Britanija"`) |
 | `originCountry` | `String` | Zemlja porekla proizvoda |
 | `isDomestic` | `Boolean` | `true` ako je brend u domaćem vlasništvu, `false` ako je u stranom |
 | `goodSubstances` | `Array<String>` | Lista korisnih sastojaka |
 | `badSubstances` | `Array<String>` | Lista štetnih ili nepoželjnih sastojaka |
-| `producedInSerbia` | `Boolean` | *Opciono, trenutno se ne prikazuje u aplikaciji:* da li se proizvod fizički proizvodi u Srbiji |
-| `alternativeBarcodes` | `Array<String>` | *Opciono, trenutno se ne koristi u aplikaciji:* bar-kodovi preporučenih alternativa |
+| `producedInSerbia` | `Boolean` | *Opciono (rezervisano za buduće verzije):* da li se proizvod fizički proizvodi u Srbiji |
+| `alternativeBarcodes` | `Array<String>` | *Opciono (rezervisano za buduće verzije):* bar-kodovi preporučenih alternativa |
 
-> **Alternative** se ne čitaju iz `alternativeBarcodes`, već upitom: isti `category` i `isDomestic == true`. Upit traži **tačno poklapanje** kategorije, pa ona mora biti upisana isto kod svih proizvoda (npr. uvek `"čaj"`, a ne jednom `"Čaj"`).
->
-> **Napomena za Kotlin model (`FirestoreProduct`):** polja koja počinju sa `is` (npr. `isDomestic`) moraju imati `@get:PropertyName("isDomestic") @set:PropertyName("isDomestic")`, inače ih Firestore mapira kao `domestic` i vrednost je uvek `false`.
+> **Napomene za rad sa bazom:**
+> - **Alternative** se dohvaćaju dinamičkim upitom po istom `category` polju i uslovu `isDomestic == true`. Upit zahteva **tačno poklapanje** naziva kategorije (npr. dosledno `"čaj"`, a ne mešovito `"Čaj"`).
+> - **Kotlin mapiranje (`FirestoreProduct`):** Polja koja počinju sa `is` (npr. `isDomestic`) moraju biti anotirana sa `@get:PropertyName("isDomestic") @set:PropertyName("isDomestic")`, kako ih Firestore ne bi mapirao kao `domestic` sa podrazumevanom vrednošću `false`.
 
 ### 2. Kolekcija `prijave`
+
 Čuva korisničke prijave poslate kroz `ReportActivity`:
 
 | Polje | Tip | Opis |
@@ -152,33 +154,32 @@ Svaki dokument je jedan proizvod. Proizvod se traži po polju `barcode`, a ako t
 | `productName` | `String` | Naziv proizvoda i brend |
 | `reportType` | `String` | `MISSING_PRODUCT` (novi proizvod) ili `WRONG_INFO` (netačni podaci) |
 | `comment` | `String` | Komentar korisnika |
-| `timestamp` | `Number` | Vreme slanja (milisekunde) |
+| `timestamp` | `Number` | Vreme slanja u milisekundama |
 
 ---
 
-## 🛠️ Tehnologije
+## Tehnologije
 
 | Oblast | Tehnologija |
 | :--- | :--- |
 | Jezik | **Kotlin** 2.0.21 |
-| Platforma | **Android**: `minSdk 24` (Android 7.0), `targetSdk` / `compileSdk 36` |
-| UI | XML layout-i, **Material Design 3** (Material Components 1.14.0), ConstraintLayout, RecyclerView |
-| Kamera i skeniranje | **AndroidX CameraX** 1.4.2, **Google ML Kit Barcode Scanning** 17.3.0 (radi na uređaju) |
-| Backend | **Firebase Cloud Firestore** (Firebase BoM 33.7.0) |
-| Lokalni podaci | **SharedPreferences** + JSON (`org.json`) |
-| Build | **Gradle** 8.13 (Kotlin DSL + Version Catalog), Android Gradle Plugin 8.13.2, Gradle JDK 21 |
-| Alati | Android Studio, Git + GitHub |
+| Platforma | **Android** (`minSdk 24` / Android 7.0, `targetSdk` / `compileSdk 36`) |
+| Korisnički interfejs | XML layout-i, **Material Design 3** (Material Components 1.14.0), ConstraintLayout, RecyclerView |
+| Kamera i skeniranje | **AndroidX CameraX** 1.4.2, **Google ML Kit Barcode Scanning** 17.3.0 (*on-device*) |
+| Backend i baza | **Firebase Cloud Firestore** (Firebase BoM 33.7.0) |
+| Lokalno skladište | **SharedPreferences** + JSON (`org.json`) |
+| Build sistem | **Gradle** 8.13 (Kotlin DSL + Version Catalog), Android Gradle Plugin 8.13.2, Gradle JDK 21 |
 
-**Dozvole:** `CAMERA` i `INTERNET`. Kamera nije obavezna (`required="false"`), pa ručni unos i pretraga rade i na uređajima bez nje.
+**Dozvole:** `CAMERA` i `INTERNET`. Kamera je deklarisana sa `required="false"`, tako da ručni unos bar-koda i pretraga baze rade i na uređajima bez kamere.
 
 ---
 
-## 🚀 Lokalno pokretanje
+## Lokalno pokretanje
 
 1. Kloniraj repozitorijum:
    ```bash
-   git clone https://github.com/w1ndforceD/mojZemljak.git
+   git clone [https://github.com/w1ndforceD/mojZemljak.git](https://github.com/w1ndforceD/mojZemljak.git)
    ```
-2. Preuzmi **`google-services.json`** iz Firebase konzole projekta i ubaci ga u folder `app/` *(fajl je u `.gitignore` i nije javno okačen na repozitorijum)*.
+2. Kreiraj Firebase projekat (ili preuzmi postojeći konfiguracioni fajl), preuzmi **`google-services.json`** i ubaci ga u direktorijum `app/` *(fajl je u `.gitignore` i nije uključen u repozitorijum)*.
 3. Otvori projekat u **Android Studiju** i podesi **Gradle JDK** na verziju **21** (*Settings → Build, Execution, Deployment → Build Tools → Gradle*).
-4. Pokreni **Sync Project with Gradle Files**, a zatim **Run** na emulatoru ili telefonu.
+4. Pokreni **Sync Project with Gradle Files**, a zatim pokreni aplikaciju (**Run**) na emulatoru ili fizičkom uređaju.
